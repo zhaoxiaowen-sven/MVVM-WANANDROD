@@ -3,8 +3,29 @@
 buildscript {
     ext.kotlin_version = '1.3.71'
     repositories {
+
+        maven {
+//            allowInsecureProtocol = true
+            url 'http://maven-pioneer.vivo.xyz:8081/repository/maven-pioneer-apksig/'
+        }
+        mavenCentral()
+        maven{ url rootProject.file("repo-local") }
+        maven{
+//            allowInsecureProtocol = true
+            url 'http://maven.vivo.xyz/nexus/content/groups/public/'}
+        maven{
+//            allowInsecureProtocol = true
+            url 'http://maven2.vivo.xyz:8081/nexus/content/repositories/lib/'}
+        maven{
+//            allowInsecureProtocol = true
+            url 'http://maven2.vivo.xyz:8081/nexus/content/repositories/public/'}
+
+        maven {
+            url 'http://172.22.14.170:8081/repository/maven-snapshots'
+//            allowInsecureProtocol = true
+        }
         google()
-        jcenter()
+//        jcenter()
         
     }
     dependencies {
@@ -20,8 +41,8 @@ buildscript {
 allprojects {
     repositories {
         google()
-        jcenter()
-        
+//        jcenter()
+        mavenCentral()
     }
 }
 
