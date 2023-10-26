@@ -6,6 +6,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.androiddevs.mvvmnewsapp.models.Article
 import com.androiddevs.mvvmnewsapp.models.NewsResponse
 import com.androiddevs.mvvmnewsapp.util.Resource
 import kotlinx.coroutines.launch
@@ -18,16 +19,17 @@ import retrofit2.Response
  * @Company : www.vivo.com
  * @Description :
  */
-class NewsViewModel(val newRepository: NewsRepository) : ViewModel() {
+class NewsViewModel(private val newRepository: NewsRepository) : ViewModel() {
 
     val TAG = "NewsViewModel"
 
     val breakingNews: MutableLiveData<Resource<NewsResponse>> = MutableLiveData()
     var breakingNewsPage = 1
-
+    var breakingNewsResponse : NewsResponse ?= null
 
     val searchNews: MutableLiveData<Resource<NewsResponse>> = MutableLiveData()
     var searchNewsPage = 1
+    var searchNewsResponse : NewsResponse ?= null
 
     init {
         getBreakingNews("us")
@@ -36,7 +38,6 @@ class NewsViewModel(val newRepository: NewsRepository) : ViewModel() {
     fun getBreakingNews(countryCode: String) {
         viewModelScope.launch {
             breakingNews.postValue(Resource.Loading())
-
             try {
                 val response = newRepository.getBreakingNews(countryCode, breakingNewsPage)
                 breakingNews.postValue(handleBreakingNewsResponse(response))
@@ -51,7 +52,6 @@ class NewsViewModel(val newRepository: NewsRepository) : ViewModel() {
     fun searchNews(query: String) {
         viewModelScope.launch {
             searchNews.postValue(Resource.Loading())
-
             try {
                 val response = newRepository.searchNews(query, searchNewsPage)
                 searchNews.postValue(handleSearchNewsResponse(response))
@@ -64,8 +64,16 @@ class NewsViewModel(val newRepository: NewsRepository) : ViewModel() {
 
     private fun handleBreakingNewsResponse(response: Response<NewsResponse>): Resource<NewsResponse> {
         if (response.isSuccessful) {
-            response.body()?.let {
-                return Resource.Success(it)
+            response.body()?.let { resultResponse ->
+                breakingNewsPage ++
+                if (breakingNewsResponse == null) {
+                    breakingNewsResponse = resultResponse
+                } else {
+                    val oldArticles = breakingNewsResponse?.articles
+                    val newArticles = resultResponse.articles
+                    oldArticles?.addAll(newArticles)
+                }
+                return Resource.Success(breakingNewsResponse ?: resultResponse)
             }
         }
         return Resource.Error(response.message())
@@ -74,11 +82,29 @@ class NewsViewModel(val newRepository: NewsRepository) : ViewModel() {
 
     private fun handleSearchNewsResponse(response: Response<NewsResponse>): Resource<NewsResponse> {
         if (response.isSuccessful) {
-            response.body()?.let {
-                return Resource.Success(it)
+            response.body()?.let { resultResponse ->
+                searchNewsPage ++
+                if (searchNewsResponse == null) {
+                    searchNewsResponse = resultResponse
+                } else {
+                    val oldArticles = searchNewsResponse?.articles
+                    val newArticles = resultResponse.articles
+                    oldArticles?.addAll(newArticles)
+                }
+                return Resource.Success(searchNewsResponse ?: resultResponse)
             }
         }
         return Resource.Error(response.message())
+    }
+
+    fun saveArticle(article: Article) = viewModelScope.launch {
+        newRepository.upsert(article)
+    }
+
+    fun getSavedNews() = newRepository.getSavedNews()
+
+    fun deleteArticle(article: Article) = viewModelScope.launch {
+        newRepository.delete(article)
     }
 
     class NewViewModelFactory(private val newsRepository: NewsRepository) :
