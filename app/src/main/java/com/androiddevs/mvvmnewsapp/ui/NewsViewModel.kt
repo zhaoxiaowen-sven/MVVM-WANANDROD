@@ -1,11 +1,20 @@
 package com.androiddevs.mvvmnewsapp.ui
 
-import android.app.DownloadManager.Query
+import android.app.Application
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.ConnectivityManager.TYPE_ETHERNET
+import android.net.ConnectivityManager.TYPE_MOBILE
+import android.net.ConnectivityManager.TYPE_WIFI
+import android.net.NetworkCapabilities
+import android.os.Build
 import android.util.Log
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.androiddevs.mvvmnewsapp.NewsApplication
 import com.androiddevs.mvvmnewsapp.models.Article
 import com.androiddevs.mvvmnewsapp.models.NewsResponse
 import com.androiddevs.mvvmnewsapp.util.Resource
@@ -19,17 +28,18 @@ import retrofit2.Response
  * @Company : www.vivo.com
  * @Description :
  */
-class NewsViewModel(private val newRepository: NewsRepository) : ViewModel() {
+class NewsViewModel(val app: Application, private val newRepository: NewsRepository) :
+    AndroidViewModel(app) {
 
     val TAG = "NewsViewModel"
 
     val breakingNews: MutableLiveData<Resource<NewsResponse>> = MutableLiveData()
     var breakingNewsPage = 1
-    var breakingNewsResponse : NewsResponse ?= null
+    var breakingNewsResponse: NewsResponse? = null
 
     val searchNews: MutableLiveData<Resource<NewsResponse>> = MutableLiveData()
     var searchNewsPage = 1
-    var searchNewsResponse : NewsResponse ?= null
+    var searchNewsResponse: NewsResponse? = null
 
     init {
         getBreakingNews("us")
@@ -37,35 +47,21 @@ class NewsViewModel(private val newRepository: NewsRepository) : ViewModel() {
 
     fun getBreakingNews(countryCode: String) {
         viewModelScope.launch {
-            breakingNews.postValue(Resource.Loading())
-            try {
-                val response = newRepository.getBreakingNews(countryCode, breakingNewsPage)
-                breakingNews.postValue(handleBreakingNewsResponse(response))
-            } catch (e: Exception) {
-                Log.e(TAG, "e = $e")
-                breakingNews.postValue(Resource.Error(e.message.toString()))
-            }
+            safeBreakingNewsCall(countryCode)
         }
     }
 
 
     fun searchNews(query: String) {
         viewModelScope.launch {
-            searchNews.postValue(Resource.Loading())
-            try {
-                val response = newRepository.searchNews(query, searchNewsPage)
-                searchNews.postValue(handleSearchNewsResponse(response))
-            } catch (e: Exception) {
-                Log.e(TAG, "e = $e")
-                searchNews.postValue(Resource.Error(e.message.toString()))
-            }
+           safeSearchNewsCall(query)
         }
     }
 
     private fun handleBreakingNewsResponse(response: Response<NewsResponse>): Resource<NewsResponse> {
         if (response.isSuccessful) {
             response.body()?.let { resultResponse ->
-                breakingNewsPage ++
+                breakingNewsPage++
                 if (breakingNewsResponse == null) {
                     breakingNewsResponse = resultResponse
                 } else {
@@ -83,7 +79,7 @@ class NewsViewModel(private val newRepository: NewsRepository) : ViewModel() {
     private fun handleSearchNewsResponse(response: Response<NewsResponse>): Resource<NewsResponse> {
         if (response.isSuccessful) {
             response.body()?.let { resultResponse ->
-                searchNewsPage ++
+                searchNewsPage++
                 if (searchNewsResponse == null) {
                     searchNewsResponse = resultResponse
                 } else {
@@ -107,11 +103,76 @@ class NewsViewModel(private val newRepository: NewsRepository) : ViewModel() {
         newRepository.delete(article)
     }
 
-    class NewViewModelFactory(private val newsRepository: NewsRepository) :
+    private suspend fun safeBreakingNewsCall(countryCode: String) {
+        viewModelScope.launch {
+            breakingNews.postValue(Resource.Loading())
+            try {
+                if (hasInternetConnection()) {
+                    val response = newRepository.getBreakingNews(countryCode, breakingNewsPage)
+                    breakingNews.postValue(handleBreakingNewsResponse(response))
+                } else {
+                    breakingNews.postValue(Resource.Error("no internet connection"))
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "e = $e")
+                breakingNews.postValue(Resource.Error(e.message.toString()))
+            }
+        }
+    }
+
+    private suspend fun safeSearchNewsCall(query: String) {
+        viewModelScope.launch {
+            searchNews.postValue(Resource.Loading())
+            try {
+                if (hasInternetConnection()) {
+                    val response = newRepository.searchNews(query, searchNewsPage)
+                    searchNews.postValue(handleBreakingNewsResponse(response))
+                } else {
+                    searchNews.postValue(Resource.Error("no internet connection"))
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "e = $e")
+                searchNews.postValue(Resource.Error(e.message.toString()))
+            }
+        }
+    }
+
+    private fun hasInternetConnection(): Boolean {
+        val connectivityManager =
+            getApplication<NewsApplication>().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val activeNetWork = connectivityManager.activeNetwork ?: return false
+            val capabilities =
+                connectivityManager.getNetworkCapabilities(activeNetWork) ?: return false
+            return when {
+                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> true
+                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> true
+                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> true
+                else -> false
+            }
+
+        } else {
+            connectivityManager.activeNetworkInfo?.run {
+                return when (type) {
+                    TYPE_WIFI -> true
+                    TYPE_MOBILE -> true
+                    TYPE_ETHERNET -> true
+                    else -> false
+                }
+            }
+        }
+        return false
+    }
+
+    class NewViewModelFactory(
+        private val newsRepository: NewsRepository,
+        private val app: Application
+    ) :
         ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return NewsViewModel(newsRepository) as T
+            return NewsViewModel(app, newsRepository) as T
         }
     }
 }

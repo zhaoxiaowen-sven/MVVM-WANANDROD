@@ -18,7 +18,7 @@ import kotlinx.android.synthetic.main.fragment_breaking_news.rvBreakingNews
 class NewsActivity : AppCompatActivity() {
 
     val viewModel : NewsViewModel  by viewModels {
-        NewsViewModel.NewViewModelFactory((application as NewsApplication).repository)
+        NewsViewModel.NewViewModelFactory(app = application, newsRepository = (application as NewsApplication).repository)
     }
 //    lateinit var viewModel : NewsViewModel
 
@@ -31,6 +31,4 @@ class NewsActivity : AppCompatActivity() {
         bottomNavigationView.setupWithNavController(newsNavHostFragment.findNavController())
 
     }
-
-
 }
