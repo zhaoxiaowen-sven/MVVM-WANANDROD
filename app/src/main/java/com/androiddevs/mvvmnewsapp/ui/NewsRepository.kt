@@ -3,7 +3,7 @@ package com.androiddevs.mvvmnewsapp.ui
 import com.androiddevs.mvvmnewsapp.api.RetrofitInstance
 import com.androiddevs.mvvmnewsapp.models.Article
 import com.androiddevs.mvvmnewsapp.models.NewsResponse
-import db.ArticleDataBase
+import com.androiddevs.mvvmnewsapp.db.ArticleDataBase
 import retrofit2.Response
 
 class NewsRepository(private val db : ArticleDataBase) {

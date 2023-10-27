@@ -1,4 +1,4 @@
-package db
+package com.androiddevs.mvvmnewsapp.db
 
 import com.androiddevs.mvvmnewsapp.models.Article
 import android.content.Context

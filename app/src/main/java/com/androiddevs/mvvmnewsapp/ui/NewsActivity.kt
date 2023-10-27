@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.androiddevs.mvvmnewsapp.NewsApplication
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.mvvmnewsapp.adapter.NewsAdapter
-import db.ArticleDataBase
+import com.androiddevs.mvvmnewsapp.db.ArticleDataBase
 import kotlinx.android.synthetic.main.activity_news.bottomNavigationView
 import kotlinx.android.synthetic.main.activity_news.newsNavHostFragment
 import kotlinx.android.synthetic.main.fragment_breaking_news.rvBreakingNews

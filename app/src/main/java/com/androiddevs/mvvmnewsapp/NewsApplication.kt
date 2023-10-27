@@ -2,7 +2,7 @@ package com.androiddevs.mvvmnewsapp
 
 import android.app.Application
 import com.androiddevs.mvvmnewsapp.ui.NewsRepository
-import db.ArticleDataBase
+import com.androiddevs.mvvmnewsapp.db.ArticleDataBase
 
 /**
  * @Author : zhaoxiaowen

@@ -17,7 +17,7 @@ import androidx.lifecycle.viewModelScope
 import com.androiddevs.mvvmnewsapp.NewsApplication
 import com.androiddevs.mvvmnewsapp.models.Article
 import com.androiddevs.mvvmnewsapp.models.NewsResponse
-import com.androiddevs.mvvmnewsapp.util.Resource
+import com.androiddevs.mvvmnewsapp.api.Resource
 import kotlinx.coroutines.launch
 import retrofit2.Response
 
@@ -126,7 +126,7 @@ class NewsViewModel(val app: Application, private val newRepository: NewsReposit
             try {
                 if (hasInternetConnection()) {
                     val response = newRepository.searchNews(query, searchNewsPage)
-                    searchNews.postValue(handleBreakingNewsResponse(response))
+                    searchNews.postValue(handleSearchNewsResponse(response))
                 } else {
                     searchNews.postValue(Resource.Error("no internet connection"))
                 }
