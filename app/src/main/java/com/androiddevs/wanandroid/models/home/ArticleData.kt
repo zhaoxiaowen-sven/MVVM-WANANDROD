@@ -1,6 +1,8 @@
 package com.androiddevs.wanandroid.models.home
 
-data class DataX(
+import java.io.Serializable
+
+data class ArticleData(
     val adminAdd: Boolean,
     val apkLink: String,
     val audit: Int,
@@ -36,4 +38,4 @@ data class DataX(
     val userId: Int,
     val visible: Int,
     val zan: Int
-)
+) :Serializable

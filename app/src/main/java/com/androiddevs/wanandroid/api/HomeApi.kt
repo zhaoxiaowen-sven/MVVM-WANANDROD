@@ -1,7 +1,8 @@
 package com.androiddevs.wanandroid.api
 
 import com.androiddevs.wanandroid.models.WanResponse
-import com.androiddevs.wanandroid.models.banner.Banner
+import com.androiddevs.wanandroid.models.home.banner.Banner
+import com.androiddevs.wanandroid.models.home.Article
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Path
@@ -13,12 +14,10 @@ import retrofit2.http.Path
  * @Company : www.vivo.com
  * @Description :
  */
-interface WanApi {
+interface HomeApi {
+    @GET("article/list/{page}/json")
+    suspend fun getHomeArticles(@Path("page") page : Int) : Response<WanResponse<Article>>
 
-    @GET("/article/list/{page}/json")
-    suspend fun getHomeArticles(@Path("page") page : Int) : Response<HomeResponse>
-
-    @GET("/article/list/{page}/json")
+    @GET("banner/json")
     suspend fun getBanner() : Response<WanResponse<List<Banner>>>
-
 }

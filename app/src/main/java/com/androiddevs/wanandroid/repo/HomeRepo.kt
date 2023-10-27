@@ -1,8 +1,11 @@
 package com.androiddevs.wanandroid.repo
 
-import com.androiddevs.wanandroid.api.ApiResult
-import com.androiddevs.wanandroid.api.WanApi
+import com.androiddevs.wanandroid.api.HomeApi
 import com.androiddevs.wanandroid.api.WanApiFactory
+import com.androiddevs.wanandroid.models.WanResponse
+import com.androiddevs.wanandroid.models.home.banner.Banner
+import retrofit2.Response
+import retrofit2.http.Path
 
 /**
  * @Author : zhaoxiaowen
@@ -12,6 +15,9 @@ import com.androiddevs.wanandroid.api.WanApiFactory
  * @Description :
  */
 class HomeRepo() {
+    private val homeApi = WanApiFactory.create(HomeApi::class.java)
 
-    private val homeApi = WanApiFactory.create(WanApi::class.java)
+    suspend fun getHomeArticles(@Path("page") page : Int) = homeApi.getHomeArticles(page)
+
+    suspend fun getBanner() : Response<WanResponse<List<Banner>>> = homeApi.getBanner()
 }
