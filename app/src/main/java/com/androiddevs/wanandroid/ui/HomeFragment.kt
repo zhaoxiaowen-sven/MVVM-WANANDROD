@@ -1,14 +1,18 @@
 package com.androiddevs.wanandroid.ui
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.AbsListView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.HomeListAdapter
+import com.androiddevs.wanandroid.api.ApiResult
 import kotlinx.android.synthetic.main.fragment_breaking_news.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
 
@@ -21,7 +25,7 @@ import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
  */
 class HomeFragment : Fragment(R.layout.fragment_wan_home) {
 
-    lateinit var viewModel : HomeViewModel
+    lateinit var viewModel: HomeViewModel
     lateinit var rvAdapter: HomeListAdapter
     val TAG = "HomeFragment"
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -32,8 +36,32 @@ class HomeFragment : Fragment(R.layout.fragment_wan_home) {
             val bundle = Bundle().apply {
                 putSerializable("home_article", it)
             }
-            findNavController().navigate(R.id.action_breakingNewsFragment_to_articleFragment, bundle)
+            findNavController().navigate(R.id.action_homeFragment_to_articleDetailFragment, bundle)
         }
+
+        viewModel.homePageData.observe(viewLifecycleOwner, Observer {
+            when (it) {
+                is ApiResult.Success -> {
+                    hideProgressBar()
+                    it.result?.let { response ->
+                        rvAdapter.submitList(response.data0.articleData)
+                    }
+                }
+
+                is ApiResult.Error -> {
+                    hideProgressBar()
+                    it.message?.let { message ->
+                        Log.e(TAG, "An error occured = $message")
+                        Toast.makeText(activity, "An error occured  = $message", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                is ApiResult.Loading -> {
+                    showProgressBar()
+                }
+            }
+
+        })
     }
 
     private fun hideProgressBar() {
@@ -68,7 +96,7 @@ class HomeFragment : Fragment(R.layout.fragment_wan_home) {
 
             val isNotLoadingAndNotAtLastPage = !isLoading && !isLastPage
             val isAtLastItem = firstVisiblePos + visibleCount >= totalItemCount
-            val isNotAtBeginning = firstVisiblePos >=0
+            val isNotAtBeginning = firstVisiblePos >= 0
             val isTotalMoreThanVisible = totalItemCount >= 20 // 这个是所有的数目么?
 
             val shouldPaginate = isNotLoadingAndNotAtLastPage

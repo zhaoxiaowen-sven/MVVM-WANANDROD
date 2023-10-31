@@ -3,6 +3,7 @@ package com.androiddevs.wanandroid.api
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
 /**
@@ -18,13 +19,17 @@ object WanApiFactory {
     private val loggingInterceptor = HttpLoggingInterceptor()
     private val okHttpClient = OkHttpClient.Builder()
         .addInterceptor(loggingInterceptor)
-        .callTimeout(5 * 1000L,TimeUnit.MILLISECONDS)
-        .readTimeout(5 * 1000L, TimeUnit.MILLISECONDS)
+//        .callTimeout(10 * 1000L, TimeUnit.MILLISECONDS)
+//        .readTimeout(10 * 1000L, TimeUnit.MILLISECONDS)
         .build()
 
-    private val retrofit = Retrofit.Builder().baseUrl(WAN_URL).client(okHttpClient).build()
+    private val retrofit = Retrofit.Builder()
+        .baseUrl(WAN_URL)
+        .client(okHttpClient)
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
 
-    fun <T> create(api : Class<T>) : T {
+    fun <T> create(api: Class<T>): T {
         return retrofit.create(api)
     }
 }

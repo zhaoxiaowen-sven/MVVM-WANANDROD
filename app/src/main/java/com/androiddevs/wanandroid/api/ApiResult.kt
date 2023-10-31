@@ -7,7 +7,7 @@ package com.androiddevs.wanandroid.api
  * @Company : www.vivo.com
  * @Description :
  */
-sealed class ApiResult<out T>(val result: T? = null, val message: String = "") {
+sealed class ApiResult<out T>(val result: T? = null, val message: String?= null) {
 
     class Success<T>(result: T?) : ApiResult<T>(result)
 
