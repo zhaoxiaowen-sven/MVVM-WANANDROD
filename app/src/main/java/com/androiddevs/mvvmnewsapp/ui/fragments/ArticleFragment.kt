@@ -30,8 +30,10 @@ class ArticleFragment : Fragment(R.layout.fragment_article) {
         val article = args.article
 
         webView.apply {
-            webViewClient = WebViewClient()
-            loadUrl(article.url)
+            article.url?.run {
+                webViewClient = WebViewClient()
+                loadUrl(this)
+            }
         }
 
         fab.setOnClickListener {
