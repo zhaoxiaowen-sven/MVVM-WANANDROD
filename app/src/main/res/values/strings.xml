@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">MVVMNewsApp</string>
     <string name="n_a">N/A</string>
+    <string name="wan_home_title">主页</string>
+    <string name="wan_project_title">项目</string>
+    <string name="wan_article_title">文章</string>
 </resources>

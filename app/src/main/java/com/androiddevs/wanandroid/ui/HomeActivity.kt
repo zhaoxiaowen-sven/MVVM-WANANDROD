@@ -42,8 +42,18 @@ class HomeActivity : AppCompatActivity() {
         navController = navHostFragment.navController
         navController.addOnDestinationChangedListener { _, des, _ ->
             when (des.id) {
-                R.id.homeFragment -> showBottomNav()
-                R.id.projectFragment -> showBottomNav()
+                R.id.homeFragment -> {
+                    showBottomNav()
+                    toolbar.title = resources.getString(R.string.wan_home_title)
+                }
+                R.id.projectFragment -> {
+                    showBottomNav()
+                    toolbar.title = resources.getString(R.string.wan_project_title)
+                }
+
+                R.id.articleDetailFragment -> {
+                    toolbar.title = resources.getString(R.string.wan_article_title)
+                }
                 else -> hideBottomNav()
             }
         }

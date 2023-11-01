@@ -47,7 +47,7 @@ class ProjectChildFragment constructor(private val curId : Int, private val pos 
             val bundle = Bundle().apply {
                 putSerializable("wanArticle", it)
             }
-            findNavController().navigate(R.id.action_projectChildFragment_to_articleDetailFragment, bundle)
+            findNavController().navigate(R.id.action_projectFragment_to_articleDetailFragment, bundle)
         }
 
         viewModel.projectArticle.observe(viewLifecycleOwner) {

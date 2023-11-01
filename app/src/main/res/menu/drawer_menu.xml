@@ -6,10 +6,10 @@
     <group android:checkableBehavior="single">
         <item
             android:id="@+id/homeFragment"
-            android:title="主页" />
+            android:title="@string/wan_home_title" />
         <item
             android:id="@+id/projectFragment"
-            android:title="项目" />
+            android:title="@string/wan_project_title" />
     </group>
 
 <!--    https://blog.csdn.net/qq_32368129/article/details/119869226-->

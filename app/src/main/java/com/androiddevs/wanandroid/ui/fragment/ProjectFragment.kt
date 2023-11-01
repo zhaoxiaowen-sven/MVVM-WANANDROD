@@ -70,7 +70,7 @@ class ProjectFragment : Fragment(R.layout.fragment_wan_project) {
         }
         projectVp.adapter = ProVPAdapter(this, fragmentCid)
         projectVp.offscreenPageLimit = 5
-        TabLayoutMediator(projectTabs, projectVp, true, false) { tab, position ->
+        TabLayoutMediator(projectTabs, projectVp, ) { tab, position ->
             tab.text = fragmentTitle[position]
         }.attach()
     }

@@ -6,8 +6,7 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.androiddevs.wanandroid.ui.fragment.HomeFragment"
-        android:label="HomeFragment">
+        android:name="com.androiddevs.wanandroid.ui.fragment.HomeFragment">
         <action
             android:id="@+id/action_homeFragment_to_articleDetailFragment"
             app:destination="@id/articleDetailFragment"
@@ -18,30 +17,16 @@
     </fragment>
     <fragment
         android:id="@+id/articleDetailFragment"
-        android:name="com.androiddevs.wanandroid.ui.fragment.ArticleDetailFragment"
-        android:label="ArticleDetailFragment">
+        android:name="com.androiddevs.wanandroid.ui.fragment.ArticleDetailFragment">
         <argument
-            android:name="wan_article"
+            android:name="wanArticle"
             app:argType="com.androiddevs.wanandroid.models.article.ArticleData" />
     </fragment>
     <fragment
         android:id="@+id/projectFragment"
-        android:name="com.androiddevs.wanandroid.ui.fragment.ProjectFragment"
-        android:label="ProjectFragment">
+        android:name="com.androiddevs.wanandroid.ui.fragment.ProjectFragment">
         <action
             android:id="@+id/action_projectFragment_to_articleDetailFragment"
-            app:destination="@id/articleDetailFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right" />
-    </fragment>
-    <fragment
-        android:id="@+id/projectChildFragment"
-        android:name="com.androiddevs.wanandroid.ui.fragment.ProjectChildFragment"
-        android:label="ProjectChildFragment" >
-        <action
-            android:id="@+id/action_projectChildFragment_to_articleDetailFragment"
             app:destination="@id/articleDetailFragment"
             app:enterAnim="@anim/slide_in_right"
             app:exitAnim="@anim/slide_out_left"

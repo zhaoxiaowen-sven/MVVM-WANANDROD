@@ -5,12 +5,12 @@
         android:id="@+id/homeFragment"
         android:icon="@drawable/ic_breaking_news"
         android:textSize="12sp"
-        android:title="Home" />
+        android:title="@string/wan_project_title" />
 
   <item
         android:id="@+id/projectFragment"
         android:icon="@drawable/ic_favorite"
         android:textSize="12sp"
-        android:title="Project" />
+        android:title="@string/wan_project_title" />
 
 </menu>
