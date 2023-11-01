@@ -5,6 +5,7 @@
     android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     tools:context="com.androiddevs.wanandroid.ui.HomeActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -44,7 +45,6 @@
             android:layout_height="56dp"
             android:background="@color/white"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:itemTextColor="@drawable/selector_bottom_navigation"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
