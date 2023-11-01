@@ -1,24 +1,21 @@
 package com.androiddevs.wanandroid.ui
 
 import android.os.Bundle
+import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
 import androidx.navigation.NavController
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.fragment.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
-import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.repo.HomeRepo
+import com.androiddevs.wanandroid.vm.HomeViewModel
 import kotlinx.android.synthetic.main.activity_home.drawerLayout
-import kotlinx.android.synthetic.main.activity_home.homeNavHostFragment
-import kotlinx.android.synthetic.main.activity_home.leftNavView
+import kotlinx.android.synthetic.main.activity_home.leftNav
 import kotlinx.android.synthetic.main.activity_home.toolbar
-import kotlinx.android.synthetic.main.activity_news.bottomNavigationView
+import kotlinx.android.synthetic.main.activity_news.bottomNav
 
 /**
  * @Author : zhaoxiaowen
@@ -30,23 +27,43 @@ import kotlinx.android.synthetic.main.activity_news.bottomNavigationView
 class HomeActivity : AppCompatActivity() {
 
     val viewModel: HomeViewModel by viewModels {
-        HomeViewModel.HomeViewModelFactory(homeRepo = HomeRepo())
+        HomeViewModel.HomeViewModelFactory(app = application, homeRepo = HomeRepo())
     }
 
-    lateinit var navController : NavController
-    lateinit var appBarConfiguration : AppBarConfiguration
+    private lateinit var navHostFragment: NavHostFragment
+    private lateinit var navController: NavController
+    lateinit var appBarConfiguration: AppBarConfiguration
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
-        val navHostFragment =
-            supportFragmentManager.findFragmentById(R.id.homeNavHostFragment) as NavHostFragment
-        navController = navHostFragment.navController
-        appBarConfiguration = AppBarConfiguration(navController.graph, drawerLayout)
-        toolbar.setupWithNavController(navController, appBarConfiguration)
-        leftNavView.setupWithNavController(navController)
-        bottomNavigationView.setupWithNavController(navHostFragment.navController)
+        setUpNav()
     }
 
+    private fun setUpNav() {
+        navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.homeNavHostFragment) as NavHostFragment
+        navController = navHostFragment.navController
+        navController.addOnDestinationChangedListener { _, des, _ ->
+            when (des.id) {
+                R.id.homeFragment -> showBottomNav()
+                R.id.projectFragment -> showBottomNav()
+                else -> hideBottomNav()
+            }
+        }
+        appBarConfiguration = AppBarConfiguration(navController.graph, drawerLayout)
+        toolbar.setupWithNavController(navController, appBarConfiguration)
+        leftNav.setupWithNavController(navController)
+        bottomNav.setupWithNavController(navHostFragment.navController)
+    }
+
+    private fun showBottomNav() {
+        bottomNav.visibility = View.VISIBLE
+    }
+
+    private fun hideBottomNav() {
+        bottomNav.visibility = View.GONE
+    }
 
     override fun onSupportNavigateUp(): Boolean {
         return navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()

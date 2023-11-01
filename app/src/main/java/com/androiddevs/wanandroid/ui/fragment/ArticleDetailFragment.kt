@@ -1,4 +1,4 @@
-package com.androiddevs.wanandroid.ui
+package com.androiddevs.wanandroid.ui.fragment
 
 import android.os.Bundle
 import android.view.View
@@ -6,10 +6,8 @@ import android.webkit.WebViewClient
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
 import com.androiddevs.mvvmnewsapp.R
-import com.androiddevs.mvvmnewsapp.ui.NewsActivity
-import com.androiddevs.mvvmnewsapp.ui.NewsViewModel
-import com.androiddevs.mvvmnewsapp.ui.fragments.ArticleFragmentArgs
-import com.google.android.material.snackbar.Snackbar
+import com.androiddevs.wanandroid.ui.HomeActivity
+import com.androiddevs.wanandroid.vm.HomeViewModel
 import kotlinx.android.synthetic.main.fragment_article.fab
 import kotlinx.android.synthetic.main.fragment_article.webView
 

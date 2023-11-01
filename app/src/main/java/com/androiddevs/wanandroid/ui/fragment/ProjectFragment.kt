@@ -1,4 +1,4 @@
-package com.androiddevs.wanandroid.ui
+package com.androiddevs.wanandroid.ui.fragment
 
 import android.os.Bundle
 import android.view.View
@@ -9,6 +9,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.HomeListAdapter
+import com.androiddevs.wanandroid.ui.HomeActivity
+import com.androiddevs.wanandroid.vm.HomeViewModel
 import kotlinx.android.synthetic.main.fragment_breaking_news.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
 

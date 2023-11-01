@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.androiddevs.wanandroid.ui.HomeFragment"
+        android:name="com.androiddevs.wanandroid.ui.fragment.HomeFragment"
         android:label="HomeFragment">
         <action
             android:id="@+id/action_homeFragment_to_articleDetailFragment"
@@ -18,7 +18,7 @@
     </fragment>
     <fragment
         android:id="@+id/articleDetailFragment"
-        android:name="com.androiddevs.wanandroid.ui.ArticleDetailFragment"
+        android:name="com.androiddevs.wanandroid.ui.fragment.ArticleDetailFragment"
         android:label="ArticleDetailFragment">
         <argument
             android:name="home_article"
@@ -26,7 +26,7 @@
     </fragment>
     <fragment
         android:id="@+id/projectFragment"
-        android:name="com.androiddevs.wanandroid.ui.ProjectFragment"
+        android:name="com.androiddevs.wanandroid.ui.fragment.ProjectFragment"
         android:label="ProjectFragment">
         <action
             android:id="@+id/action_projectFragment_to_articleDetailFragment"

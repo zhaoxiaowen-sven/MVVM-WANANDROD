@@ -7,7 +7,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.ui.setupWithNavController
 import com.androiddevs.mvvmnewsapp.NewsApplication
 import com.androiddevs.mvvmnewsapp.R
-import kotlinx.android.synthetic.main.activity_news.bottomNavigationView
+import kotlinx.android.synthetic.main.activity_news.bottomNav
 import kotlinx.android.synthetic.main.activity_news.newsNavHostFragment
 
 class NewsActivity : AppCompatActivity() {
@@ -26,7 +26,7 @@ class NewsActivity : AppCompatActivity() {
 //        val newsRepository = NewsRepository(ArticleDataBase(this))
 //        viewModel = ViewModelProvider(this, NewsViewModel.NewViewModelFactory(newsRepository)).get(NewsViewModel::class.java)
         setContentView(R.layout.activity_news)
-        bottomNavigationView.setupWithNavController(newsNavHostFragment.findNavController())
+        bottomNav.setupWithNavController(newsNavHostFragment.findNavController())
 
     }
 }

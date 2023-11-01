@@ -6,7 +6,7 @@ import java.io.Serializable
 data class Article(
     val curPage: Int,
     @SerializedName("datas")
-    val articleData: List<ArticleData>,
+    val articleData: MutableList<ArticleData>,
     val offset: Int,
     val over: Boolean,
     val pageCount: Int,
