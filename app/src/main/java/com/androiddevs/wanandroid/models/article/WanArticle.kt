@@ -1,9 +1,9 @@
-package com.androiddevs.wanandroid.models.home
+package com.androiddevs.wanandroid.models.article
 
 import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
-data class Article(
+data class WanArticle(
     val curPage: Int,
     @SerializedName("datas")
     val articleData: MutableList<ArticleData>,

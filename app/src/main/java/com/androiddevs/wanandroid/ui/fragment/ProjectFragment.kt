@@ -2,17 +2,19 @@ package com.androiddevs.wanandroid.ui.fragment
 
 import android.os.Bundle
 import android.view.View
-import android.widget.AbsListView
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.fragment.app.viewModels
 import com.androiddevs.mvvmnewsapp.R
-import com.androiddevs.wanandroid.adapter.HomeListAdapter
-import com.androiddevs.wanandroid.ui.HomeActivity
-import com.androiddevs.wanandroid.vm.HomeViewModel
-import kotlinx.android.synthetic.main.fragment_breaking_news.paginationProgressBar
-import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
+import com.androiddevs.wanandroid.adapter.ProVPAdapter
+import com.androiddevs.wanandroid.api.ApiResult
+import com.androiddevs.wanandroid.models.project.ProjectCategory
+import com.androiddevs.wanandroid.repo.ProjectRepo
+import com.androiddevs.wanandroid.vm.ProjectViewModel
+import com.google.android.material.tabs.TabLayoutMediator
+import kotlinx.android.synthetic.main.fragment_wan_project.errorView
+import kotlinx.android.synthetic.main.fragment_wan_project.progressBar
+import kotlinx.android.synthetic.main.fragment_wan_project.projectTabs
+import kotlinx.android.synthetic.main.fragment_wan_project.projectVp
 
 /**
  * @Author : zhaoxiaowen
@@ -23,76 +25,69 @@ import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
  */
 class ProjectFragment : Fragment(R.layout.fragment_wan_project) {
 
-    lateinit var viewModel : HomeViewModel
-    lateinit var rvAdapter: HomeListAdapter
     val TAG = "ProjectFragment"
+
+    private val viewModel: ProjectViewModel by viewModels {
+         ProjectViewModel.ProjectViewModelFactory(app = activity?.application!!, repo = ProjectRepo())
+    }
+
+    private var fragmentTitle: MutableList<String> = arrayListOf()
+    private var fragmentCid: MutableList<Int> = arrayListOf()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel = (activity as HomeActivity).viewModel
-        setUpRecyclerView()
-        rvAdapter.setOnItemClickListener {
-            val bundle = Bundle().apply {
-                putSerializable("home_article", it)
+
+        viewModel.projectCategory.observe(viewLifecycleOwner) { result ->
+            when (result) {
+                is ApiResult.Loading -> {
+                    hideErrorView()
+                    showProgressBar()
+                }
+
+                is ApiResult.Success -> {
+                    hideProgressBar()
+                    hideErrorView()
+                    result.let {
+                        it.result?.data0?.let { list ->
+                            initTabLayout(list)
+                        }
+                    }
+                }
+
+                is ApiResult.Error -> {
+                    hideProgressBar()
+                    showErrorView()
+                }
             }
-            findNavController().navigate(R.id.action_breakingNewsFragment_to_articleFragment, bundle)
         }
+
+        viewModel.getProjectCategory()
+    }
+
+    private fun initTabLayout(list: List<ProjectCategory>) {
+        for (i in list.indices) {
+            fragmentTitle.add((i + 1).toString() + "." + list[i].name)
+            fragmentCid.add(list[i].id)
+        }
+        projectVp.adapter = ProVPAdapter(this, fragmentCid)
+        projectVp.offscreenPageLimit = 5
+        TabLayoutMediator(projectTabs, projectVp, true, false) { tab, position ->
+            tab.text = fragmentTitle[position]
+        }.attach()
     }
 
     private fun hideProgressBar() {
-        paginationProgressBar.visibility = View.INVISIBLE
-        isLoading = false
+        progressBar.visibility = View.INVISIBLE
     }
 
     private fun showProgressBar() {
-        paginationProgressBar.visibility = View.VISIBLE
-        isLoading = true
+        progressBar.visibility = View.VISIBLE
     }
 
-    var isLoading = false
-    var isLastPage = false
-    var isScrolling = false
-
-    val scrollListener = object : RecyclerView.OnScrollListener() {
-        override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-            super.onScrollStateChanged(recyclerView, newState)
-            if (newState == AbsListView.OnScrollListener.SCROLL_STATE_TOUCH_SCROLL) {
-                isScrolling = true
-            }
-        }
-
-        override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-            super.onScrolled(recyclerView, dx, dy)
-
-            val layoutManager = recyclerView.layoutManager as LinearLayoutManager
-            val firstVisiblePos = layoutManager.findFirstVisibleItemPosition()
-            val visibleCount = layoutManager.childCount
-            val totalItemCount = layoutManager.itemCount
-
-            val isNotLoadingAndNotAtLastPage = !isLoading && !isLastPage
-            val isAtLastItem = firstVisiblePos + visibleCount >= totalItemCount
-            val isNotAtBeginning = firstVisiblePos >=0
-            val isTotalMoreThanVisible = totalItemCount >= 20 // 这个是所有的数目么?
-
-            val shouldPaginate = isNotLoadingAndNotAtLastPage
-                    && isAtLastItem
-                    && isNotAtBeginning
-                    && isTotalMoreThanVisible
-                    && isScrolling
-
-            if (shouldPaginate) {
-//                viewModel.getBreakingNews("us")
-                isScrolling = false
-            }
-        }
+    private fun showErrorView() {
+        errorView.visibility = View.VISIBLE
     }
 
-    private fun setUpRecyclerView() {
-        rvAdapter = HomeListAdapter()
-        rvHome.apply {
-            adapter = rvAdapter
-            layoutManager = LinearLayoutManager(activity)
-            // FIXME:
-            addOnScrollListener(this@ProjectFragment.scrollListener)
-        }
+    private fun hideErrorView() {
+        errorView.visibility = View.INVISIBLE
     }
 }

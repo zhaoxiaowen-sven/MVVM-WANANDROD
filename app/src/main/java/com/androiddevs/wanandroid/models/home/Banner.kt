@@ -1,4 +1,4 @@
-package com.androiddevs.wanandroid.models.home.banner
+package com.androiddevs.wanandroid.models.home
 
 data class Banner(
     val desc: String,

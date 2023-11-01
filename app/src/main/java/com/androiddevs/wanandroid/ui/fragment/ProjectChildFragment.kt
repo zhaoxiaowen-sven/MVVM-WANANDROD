@@ -1,0 +1,94 @@
+package com.androiddevs.wanandroid.ui.fragment
+
+import android.os.Bundle
+import android.view.View
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.androiddevs.mvvmnewsapp.R
+import com.androiddevs.wanandroid.adapter.ProjectListAdapter
+import com.androiddevs.wanandroid.api.ApiResult
+import com.androiddevs.wanandroid.repo.ProjectRepo
+import com.androiddevs.wanandroid.vm.ProjectViewModel
+import kotlinx.android.synthetic.main.fragment_wan_project_child.paginationProgressBar
+import kotlinx.android.synthetic.main.fragment_wan_project_child.rvList
+
+/**
+ * @Author : zhaoxiaowen
+ * @Date : 2023/11/1
+ * @Email : zhaoxiaowen@vivo.com
+ * @Company : www.vivo.com
+ * @Description :
+ */
+class ProjectChildFragment constructor(private val curId : Int, private val pos : Int) :
+    AbsPaginatedFragment(contentLayoutId = R.layout.fragment_wan_project_child) {
+
+    constructor(): this(0,0)
+
+    private val viewModel: ProjectViewModel by viewModels {
+        ProjectViewModel.ProjectViewModelFactory(
+            app = activity?.application!!,
+            repo = ProjectRepo()
+        )
+    }
+
+    companion object {
+        fun newInstance(cid: Int, pos : Int): ProjectChildFragment {
+            return ProjectChildFragment(cid, pos)
+        }
+    }
+
+    lateinit var rvAdapter: ProjectListAdapter
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setUpRecyclerView()
+        rvAdapter.setOnItemClickListener {
+            val bundle = Bundle().apply {
+                putSerializable("wanArticle", it)
+            }
+            findNavController().navigate(R.id.action_projectChildFragment_to_articleDetailFragment, bundle)
+        }
+
+        viewModel.projectArticle.observe(viewLifecycleOwner) {
+            when (it) {
+                is ApiResult.Success -> {
+                    hideProgressBar()
+                    it.result?.let { response ->
+                        rvAdapter.submitList(response.data0.articleData.toList())
+                        isLastPage = response.data0.curPage == response.data0.pageCount
+                    }
+                }
+
+                is ApiResult.Error -> {
+                    hideProgressBar()
+
+                }
+
+                is ApiResult.Loading -> {
+                    showProgressBar()
+                }
+            }
+        }
+
+        viewModel.getProjectArticles(curId)
+    }
+
+    override fun loadMore() {
+        viewModel.getProjectArticles(curId)
+    }
+
+    override fun setUpLoadMoreView() {
+        progressBar = paginationProgressBar
+    }
+
+    private fun setUpRecyclerView() {
+        rvAdapter = ProjectListAdapter()
+        rvList.apply {
+            adapter = rvAdapter
+            layoutManager = LinearLayoutManager(activity)
+            addOnScrollListener(scrollListener)
+        }
+        setUpLoadMoreView()
+    }
+}

@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.androiddevs.mvvmnewsapp.R
-import com.androiddevs.wanandroid.models.home.ArticleData
+import com.androiddevs.wanandroid.models.article.ArticleData
 import kotlinx.android.synthetic.main.item_home_article_preview.view.name
 import kotlinx.android.synthetic.main.item_home_article_preview.view.time
 import kotlinx.android.synthetic.main.item_home_article_preview.view.title

@@ -1,8 +1,8 @@
 package com.androiddevs.wanandroid.api
 
 import com.androiddevs.wanandroid.models.WanResponse
-import com.androiddevs.wanandroid.models.home.banner.Banner
-import com.androiddevs.wanandroid.models.home.Article
+import com.androiddevs.wanandroid.models.home.Banner
+import com.androiddevs.wanandroid.models.article.WanArticle
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Path
@@ -16,7 +16,7 @@ import retrofit2.http.Path
  */
 interface HomeApi {
     @GET("article/list/{page}/json")
-    suspend fun getHomeArticles(@Path("page") page : Int) : Response<WanResponse<Article>>
+    suspend fun getHomeArticles(@Path("page") page : Int) : Response<WanResponse<WanArticle>>
 
     @GET("banner/json")
     suspend fun getBanner() : Response<WanResponse<List<Banner>>>

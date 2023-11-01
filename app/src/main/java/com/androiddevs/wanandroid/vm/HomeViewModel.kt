@@ -1,20 +1,14 @@
 package com.androiddevs.wanandroid.vm
 
 import android.app.Application
-import android.content.Context
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import android.os.Build
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.androiddevs.mvvmnewsapp.NewsApplication
 import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.models.WanResponse
-import com.androiddevs.wanandroid.models.home.Article
+import com.androiddevs.wanandroid.models.article.WanArticle
 import com.androiddevs.wanandroid.repo.HomeRepo
 import kotlinx.coroutines.launch
 import retrofit2.Response
@@ -26,20 +20,21 @@ import retrofit2.Response
  * @Company : www.vivo.com
  * @Description :
  */
-class HomeViewModel(val app: Application, private val homeRepo: HomeRepo) : AndroidViewModel(app) {
+class HomeViewModel(val app: Application, private val homeRepo: HomeRepo) : BaseViewModel(app) {
 
-    class HomeViewModelFactory(val app: Application, private val homeRepo: HomeRepo) : ViewModelProvider.Factory {
+    class HomeViewModelFactory(val app: Application, private val homeRepo: HomeRepo) :
+        ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             return HomeViewModel(app, homeRepo) as T
         }
     }
 
-    private val _homePageData = MutableLiveData<ApiResult<WanResponse<Article>>>()
-    val homePageData: LiveData<ApiResult<WanResponse<Article>>>
+    private val _homePageData = MutableLiveData<ApiResult<WanResponse<WanArticle>>>()
+    val homePageData: LiveData<ApiResult<WanResponse<WanArticle>>>
         get() = _homePageData
 
-    private var homePageResponse: WanResponse<Article>? = null
+    private var homePageResponse: WanResponse<WanArticle>? = null
 
     private var homePageIndex = 0
 
@@ -63,7 +58,7 @@ class HomeViewModel(val app: Application, private val homeRepo: HomeRepo) : Andr
         }
     }
 
-    private fun handleHomeResponse(result: Response<WanResponse<Article>>): ApiResult<WanResponse<Article>> {
+    private fun handleHomeResponse(result: Response<WanResponse<WanArticle>>): ApiResult<WanResponse<WanArticle>> {
         if (result.isSuccessful) {
             result.body()?.let { response ->
                 homePageIndex++
@@ -78,34 +73,5 @@ class HomeViewModel(val app: Application, private val homeRepo: HomeRepo) : Andr
             }
         }
         return ApiResult.Error(null, result.message())
-    }
-
-
-    private fun hasInternetConnection(): Boolean {
-        val connectivityManager =
-            getApplication<NewsApplication>().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            val activeNetWork = connectivityManager.activeNetwork ?: return false
-            val capabilities =
-                connectivityManager.getNetworkCapabilities(activeNetWork) ?: return false
-            return when {
-                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> true
-                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> true
-                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> true
-                else -> false
-            }
-
-        } else {
-            connectivityManager.activeNetworkInfo?.run {
-                return when (type) {
-                    ConnectivityManager.TYPE_WIFI -> true
-                    ConnectivityManager.TYPE_MOBILE -> true
-                    ConnectivityManager.TYPE_ETHERNET -> true
-                    else -> false
-                }
-            }
-        }
-        return false
     }
 }

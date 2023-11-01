@@ -26,10 +26,6 @@ import kotlinx.android.synthetic.main.activity_news.bottomNav
  */
 class HomeActivity : AppCompatActivity() {
 
-    val viewModel: HomeViewModel by viewModels {
-        HomeViewModel.HomeViewModelFactory(app = application, homeRepo = HomeRepo())
-    }
-
     private lateinit var navHostFragment: NavHostFragment
     private lateinit var navController: NavController
     lateinit var appBarConfiguration: AppBarConfiguration

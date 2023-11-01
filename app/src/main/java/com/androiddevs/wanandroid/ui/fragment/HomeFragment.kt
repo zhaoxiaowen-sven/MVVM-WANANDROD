@@ -4,13 +4,14 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.HomeListAdapter
 import com.androiddevs.wanandroid.api.ApiResult
-import com.androiddevs.wanandroid.ui.HomeActivity
+import com.androiddevs.wanandroid.repo.HomeRepo
 import com.androiddevs.wanandroid.vm.HomeViewModel
 import kotlinx.android.synthetic.main.fragment_wan_home.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
@@ -25,15 +26,16 @@ import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
 class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
 
     val TAG = "HomeFragment"
-    lateinit var viewModel: HomeViewModel
+    private val viewModel: HomeViewModel by viewModels {
+        HomeViewModel.HomeViewModelFactory(app = activity?.application!!, homeRepo = HomeRepo())
+    }
     lateinit var rvAdapter: HomeListAdapter
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel = (activity as HomeActivity).viewModel
         setUpRecyclerView()
         rvAdapter.setOnItemClickListener {
             val bundle = Bundle().apply {
-                putSerializable("home_article", it)
+                putSerializable("wanArticle", it)
             }
             findNavController().navigate(R.id.action_homeFragment_to_articleDetailFragment, bundle)
         }
@@ -52,7 +54,8 @@ class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
                     hideProgressBar()
                     it.message?.let { message ->
                         Log.e(TAG, "An error occured = $message")
-                        Toast.makeText(activity, "An error occured  = $message", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(activity, "An error occured  = $message", Toast.LENGTH_SHORT)
+                            .show()
                     }
                 }
 

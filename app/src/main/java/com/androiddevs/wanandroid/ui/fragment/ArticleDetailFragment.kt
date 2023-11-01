@@ -19,14 +19,12 @@ import kotlinx.android.synthetic.main.fragment_article.webView
  * @Description :
  */
 class ArticleDetailFragment : Fragment(R.layout.fragment_home_article) {
-    lateinit var viewModel: HomeViewModel
 
     val args: ArticleDetailFragmentArgs by navArgs()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel = (activity as HomeActivity).viewModel
 
-        val article = args.homeArticle
+        val article = args.wanArticle
 
         webView.apply {
             webViewClient = WebViewClient()
