@@ -7,8 +7,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.androiddevs.wanandroid.api.ApiResult
-import com.androiddevs.wanandroid.models.WanResponse
-import com.androiddevs.wanandroid.models.article.WanArticle
+import com.androiddevs.wanandroid.models.article.WanResponse
+import com.androiddevs.wanandroid.models.article.WanArticlePage
 import com.androiddevs.wanandroid.repo.HomeRepo
 import kotlinx.coroutines.launch
 import retrofit2.Response
@@ -30,11 +30,11 @@ class HomeViewModel(val app: Application, private val homeRepo: HomeRepo) : Base
         }
     }
 
-    private val _homePageData = MutableLiveData<ApiResult<WanResponse<WanArticle>>>()
-    val homePageData: LiveData<ApiResult<WanResponse<WanArticle>>>
+    private val _homePageData = MutableLiveData<ApiResult<WanResponse<WanArticlePage>>>()
+    val homePageData: LiveData<ApiResult<WanResponse<WanArticlePage>>>
         get() = _homePageData
 
-    private var homePageResponse: WanResponse<WanArticle>? = null
+    private var homePageResponse: WanResponse<WanArticlePage>? = null
 
     private var homePageIndex = 0
 
@@ -58,14 +58,14 @@ class HomeViewModel(val app: Application, private val homeRepo: HomeRepo) : Base
         }
     }
 
-    private fun handleHomeResponse(result: Response<WanResponse<WanArticle>>): ApiResult<WanResponse<WanArticle>> {
+    private fun handleHomeResponse(result: Response<WanResponse<WanArticlePage>>): ApiResult<WanResponse<WanArticlePage>> {
         if (result.isSuccessful) {
             result.body()?.let { response ->
                 homePageIndex++
                 if (homePageResponse != null) {
                     // 组合数据
-                    homePageResponse?.data0?.articleData?.let { oldArticles ->
-                        response.data0.articleData.addAll(0, oldArticles)
+                    homePageResponse?.data0?.articles?.let { oldArticles ->
+                        response.data0.articles.addAll(0, oldArticles)
                     }
                 }
                 homePageResponse = response

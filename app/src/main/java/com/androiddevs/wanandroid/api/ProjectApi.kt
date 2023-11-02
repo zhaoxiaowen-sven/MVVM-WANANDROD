@@ -1,7 +1,7 @@
 package com.androiddevs.wanandroid.api
 
-import com.androiddevs.wanandroid.models.WanResponse
-import com.androiddevs.wanandroid.models.article.WanArticle
+import com.androiddevs.wanandroid.models.article.WanResponse
+import com.androiddevs.wanandroid.models.article.WanArticlePage
 import com.androiddevs.wanandroid.models.project.ProjectCategory
 import retrofit2.Response
 import retrofit2.http.GET
@@ -24,5 +24,5 @@ interface ProjectApi {
     suspend fun getProject(
         @Path("page") page: Int,
         @Query("cid") id: Int
-    ): Response<WanResponse<WanArticle>>
+    ): Response<WanResponse<WanArticlePage>>
 }

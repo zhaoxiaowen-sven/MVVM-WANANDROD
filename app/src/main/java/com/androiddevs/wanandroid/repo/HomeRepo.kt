@@ -2,7 +2,7 @@ package com.androiddevs.wanandroid.repo
 
 import com.androiddevs.wanandroid.api.HomeApi
 import com.androiddevs.wanandroid.api.WanApiFactory
-import com.androiddevs.wanandroid.models.WanResponse
+import com.androiddevs.wanandroid.models.article.WanResponse
 import com.androiddevs.wanandroid.models.home.Banner
 import retrofit2.Response
 import retrofit2.http.Path

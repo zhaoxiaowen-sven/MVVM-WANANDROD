@@ -20,11 +20,11 @@
         android:name="com.androiddevs.wanandroid.ui.fragment.ArticleDetailFragment">
         <argument
             android:name="wanArticle"
-            app:argType="com.androiddevs.wanandroid.models.article.ArticleData" />
+            app:argType="com.androiddevs.wanandroid.models.article.Article" />
     </fragment>
     <fragment
         android:id="@+id/projectFragment"
-        android:name="com.androiddevs.wanandroid.ui.fragment.ProjectFragment">
+        android:name="com.androiddevs.wanandroid.ui.fragment.project.ProjectFragment">
         <action
             android:id="@+id/action_projectFragment_to_articleDetailFragment"
             app:destination="@id/articleDetailFragment"
@@ -33,4 +33,8 @@
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
     </fragment>
+    <fragment
+        android:id="@+id/navigationMainFragment"
+        android:name="com.androiddevs.wanandroid.ui.fragment.navi.NavigationMainFragment"
+        android:label="NavigationMainFragment" />
 </navigation>

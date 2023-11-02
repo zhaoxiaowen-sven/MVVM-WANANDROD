@@ -1,4 +1,4 @@
-package com.androiddevs.wanandroid.ui.fragment
+package com.androiddevs.wanandroid.ui.fragment.project
 
 import android.os.Bundle
 import android.view.View
@@ -6,9 +6,10 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.androiddevs.mvvmnewsapp.R
-import com.androiddevs.wanandroid.adapter.ProjectListAdapter
+import com.androiddevs.wanandroid.adapter.ProjectChildListAdapter
 import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.repo.ProjectRepo
+import com.androiddevs.wanandroid.ui.fragment.AbsPaginatedFragment
 import com.androiddevs.wanandroid.vm.ProjectViewModel
 import kotlinx.android.synthetic.main.fragment_wan_project_child.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_project_child.rvList
@@ -38,7 +39,7 @@ class ProjectChildFragment constructor(private val curId : Int, private val pos 
         }
     }
 
-    lateinit var rvAdapter: ProjectListAdapter
+    lateinit var rvAdapter: ProjectChildListAdapter
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -55,7 +56,7 @@ class ProjectChildFragment constructor(private val curId : Int, private val pos 
                 is ApiResult.Success -> {
                     hideProgressBar()
                     it.result?.let { response ->
-                        rvAdapter.submitList(response.data0.articleData.toList())
+                        rvAdapter.submitList(response.data0.articles.toList())
                         isLastPage = response.data0.curPage == response.data0.pageCount
                     }
                 }
@@ -83,7 +84,7 @@ class ProjectChildFragment constructor(private val curId : Int, private val pos 
     }
 
     private fun setUpRecyclerView() {
-        rvAdapter = ProjectListAdapter()
+        rvAdapter = ProjectChildListAdapter()
         rvList.apply {
             adapter = rvAdapter
             layoutManager = LinearLayoutManager(activity)

@@ -1,27 +1,15 @@
 package com.androiddevs.wanandroid.models.article
 
-import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
-data class WanArticle(
-    val curPage: Int,
-    @SerializedName("datas")
-    val articleData: MutableList<ArticleData>,
-    val offset: Int,
-    val over: Boolean,
-    val pageCount: Int,
-    val size: Int,
-    val total: Int
-)
-
-data class ArticleData(
+data class Article(
     val adminAdd: Boolean,
     val apkLink: String,
     val audit: Int,
     val author: String,
     val canEdit: Boolean,
     val chapterId: Int,
-    val chapterName: String,
+    val chapterName: String?,
     val collect: Boolean,
     val courseId: Int,
     val desc: String,

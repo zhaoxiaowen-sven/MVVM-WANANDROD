@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.androiddevs.mvvmnewsapp.R
-import com.androiddevs.wanandroid.models.article.ArticleData
+import com.androiddevs.wanandroid.models.article.Article
 import com.bumptech.glide.Glide
 import kotlinx.android.synthetic.main.item_pro_rv.view.desc
 import kotlinx.android.synthetic.main.item_pro_rv.view.name
@@ -15,16 +15,16 @@ import kotlinx.android.synthetic.main.item_pro_rv.view.rimg
 import kotlinx.android.synthetic.main.item_pro_rv.view.time
 import kotlinx.android.synthetic.main.item_pro_rv.view.title
 
-class ProjectListAdapter :
-    ListAdapter<ArticleData, ProjectListAdapter.ViewHolder>(DifferCallBack()) {
+class ProjectChildListAdapter :
+    ListAdapter<Article, ProjectChildListAdapter.ViewHolder>(DifferCallBack()) {
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 
-    class DifferCallBack : DiffUtil.ItemCallback<ArticleData>() {
-        override fun areItemsTheSame(oldItem: ArticleData, newItem: ArticleData): Boolean {
+    class DifferCallBack : DiffUtil.ItemCallback<Article>() {
+        override fun areItemsTheSame(oldItem: Article, newItem: Article): Boolean {
             return oldItem.link == newItem.link
         }
 
-        override fun areContentsTheSame(oldItem: ArticleData, newItem: ArticleData): Boolean {
+        override fun areContentsTheSame(oldItem: Article, newItem: Article): Boolean {
             return oldItem == newItem
         }
     }
@@ -60,9 +60,9 @@ class ProjectListAdapter :
         }
     }
 
-    private var onItemClickListener: ((ArticleData) -> Unit)? = null
+    private var onItemClickListener: ((Article) -> Unit)? = null
 
-    fun setOnItemClickListener(listener: (ArticleData) -> Unit) {
+    fun setOnItemClickListener(listener: (Article) -> Unit) {
         onItemClickListener = listener
     }
 }

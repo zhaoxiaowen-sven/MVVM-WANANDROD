@@ -10,6 +10,10 @@
         <item
             android:id="@+id/projectFragment"
             android:title="@string/wan_project_title" />
+
+        <item
+            android:id="@+id/navigationMainFragment"
+            android:title="@string/wan_article_navi" />
     </group>
 
 <!--    https://blog.csdn.net/qq_32368129/article/details/119869226-->

@@ -5,7 +5,7 @@
     android:layout_height="match_parent">
 
     <com.google.android.material.tabs.TabLayout
-        android:id="@+id/projectTabs"
+        android:id="@+id/tabLayout"
         android:layout_width="match_parent"
         android:layout_height="40dp"
         app:tabIndicatorFullWidth="false"
@@ -13,19 +13,19 @@
         app:tabSelectedTextColor="@color/theme_color"
         app:tabTextAppearance="@style/style_pro_tab"
         app:tabTextColor="@color/blacka"
-        app:layout_constraintBottom_toTopOf="@id/projectVp"
+        app:layout_constraintBottom_toTopOf="@id/viewPager"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/projectVp"
+        android:id="@+id/viewPager"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/projectTabs" />
+        app:layout_constraintTop_toBottomOf="@id/tabLayout" />
 
     <ProgressBar
         android:id="@+id/progressBar"

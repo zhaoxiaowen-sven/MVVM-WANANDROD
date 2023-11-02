@@ -5,7 +5,7 @@
         android:id="@+id/homeFragment"
         android:icon="@drawable/ic_breaking_news"
         android:textSize="12sp"
-        android:title="@string/wan_project_title" />
+        android:title="@string/wan_home_title" />
 
   <item
         android:id="@+id/projectFragment"
@@ -13,4 +13,8 @@
         android:textSize="12sp"
         android:title="@string/wan_project_title" />
 
+    <item
+        android:id="@+id/navigationMainFragment"
+        android:icon="@drawable/baseline_navigation_24"
+        android:title="@string/wan_article_navi" />
 </menu>

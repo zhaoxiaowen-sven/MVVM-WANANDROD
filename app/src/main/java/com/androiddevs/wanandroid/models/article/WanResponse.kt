@@ -1,4 +1,4 @@
-package com.androiddevs.wanandroid.models
+package com.androiddevs.wanandroid.models.article
 
 import com.google.gson.annotations.SerializedName
 

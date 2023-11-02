@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.androiddevs.mvvmnewsapp.R
-import com.androiddevs.wanandroid.models.article.ArticleData
+import com.androiddevs.wanandroid.models.article.Article
 import kotlinx.android.synthetic.main.item_home_article_preview.view.name
 import kotlinx.android.synthetic.main.item_home_article_preview.view.time
 import kotlinx.android.synthetic.main.item_home_article_preview.view.title
@@ -20,16 +20,16 @@ import kotlinx.android.synthetic.main.item_home_article_preview.view.type
  * @Company : www.vivo.com
  * @Description :
  */
-class HomeListAdapter : ListAdapter<ArticleData, HomeListAdapter.ViewHolder>(DifferCallBack()) {
+class HomeListAdapter : ListAdapter<Article, HomeListAdapter.ViewHolder>(DifferCallBack()) {
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 
-    class DifferCallBack : DiffUtil.ItemCallback<ArticleData>() {
-        override fun areItemsTheSame(oldItem: ArticleData, newItem: ArticleData): Boolean {
+    class DifferCallBack : DiffUtil.ItemCallback<Article>() {
+        override fun areItemsTheSame(oldItem: Article, newItem: Article): Boolean {
             return oldItem.link == newItem.link
         }
 
-        override fun areContentsTheSame(oldItem: ArticleData, newItem: ArticleData): Boolean {
+        override fun areContentsTheSame(oldItem: Article, newItem: Article): Boolean {
             return oldItem == newItem
         }
     }
@@ -61,9 +61,9 @@ class HomeListAdapter : ListAdapter<ArticleData, HomeListAdapter.ViewHolder>(Dif
         }
     }
 
-    private var onItemClickListener: ((ArticleData) -> Unit)? = null
+    private var onItemClickListener: ((Article) -> Unit)? = null
 
-    fun setOnItemClickListener(listener: (ArticleData) -> Unit) {
+    fun setOnItemClickListener(listener: (Article) -> Unit) {
         onItemClickListener = listener
     }
 }

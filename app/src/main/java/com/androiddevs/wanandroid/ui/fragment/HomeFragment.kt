@@ -45,7 +45,7 @@ class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
                 is ApiResult.Success -> {
                     hideProgressBar()
                     it.result?.let { response ->
-                        rvAdapter.submitList(response.data0.articleData.toList())
+                        rvAdapter.submitList(response.data0.articles.toList())
                         isLastPage = response.data0.curPage == response.data0.pageCount
                     }
                 }
