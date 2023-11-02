@@ -12,6 +12,7 @@ import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.HomeListAdapter
 import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.repo.HomeRepo
+import com.androiddevs.wanandroid.ui.fragment.base.AbsPaginatedFragment
 import com.androiddevs.wanandroid.vm.HomeViewModel
 import kotlinx.android.synthetic.main.fragment_wan_home.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
@@ -82,6 +83,5 @@ class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
             layoutManager = LinearLayoutManager(activity)
             addOnScrollListener(scrollListener)
         }
-        setUpLoadMoreView()
     }
 }

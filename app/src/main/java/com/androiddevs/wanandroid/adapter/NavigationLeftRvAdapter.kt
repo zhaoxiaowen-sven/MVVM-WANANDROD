@@ -64,7 +64,7 @@ class NavigationLeftRvAdapter :
     }
 
     fun setChosen(position: Int) {
-        if (oldChosenPos != position) {
+        if (position >=0 && oldChosenPos != position) {
             currentList[oldChosenPos].chosenState = false
             currentList[position].chosenState = true
             val diff = position - oldChosenPos

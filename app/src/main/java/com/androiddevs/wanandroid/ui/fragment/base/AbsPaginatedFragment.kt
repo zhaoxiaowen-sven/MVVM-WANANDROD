@@ -1,5 +1,6 @@
-package com.androiddevs.wanandroid.ui.fragment
+package com.androiddevs.wanandroid.ui.fragment.base
 
+import android.os.Bundle
 import android.view.View
 import android.widget.AbsListView
 import android.widget.ProgressBar
@@ -23,14 +24,17 @@ abstract class AbsPaginatedFragment(contentLayoutId: Int) : Fragment(contentLayo
     // 单页最大数目
     open val pageItemMax = 20
 
-    var progressBar : ProgressBar? = null
+    var progressBar: ProgressBar? = null
     var isLastPage = false
-
-
     private var isLoading = false
     private var isScrolling = false
 
-     val scrollListener = object : RecyclerView.OnScrollListener() {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setUpLoadMoreView()
+    }
+
+    val scrollListener = object : RecyclerView.OnScrollListener() {
         override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
             super.onScrollStateChanged(recyclerView, newState)
             if (newState == AbsListView.OnScrollListener.SCROLL_STATE_TOUCH_SCROLL) {
@@ -64,12 +68,12 @@ abstract class AbsPaginatedFragment(contentLayoutId: Int) : Fragment(contentLayo
         }
     }
 
-     fun hideProgressBar() {
+    fun hideProgressBar() {
         progressBar?.visibility = View.INVISIBLE
         isLoading = false
     }
 
-     fun showProgressBar() {
+    fun showProgressBar() {
         progressBar?.visibility = View.VISIBLE
         isLoading = true
     }

@@ -14,6 +14,6 @@ class NavigationRepo {
     private val api = WanApiFactory.create(NavigationApi::class.java)
 
     suspend fun getNetSiteNavigation() = api.getNetSiteNavigation()
-
     suspend fun getKnowledgeNavigation() = api.getKnowledgeNavigation()
+    suspend fun getKnowledgeNaviArticle(page : Int, cid : Int) = api.getKnowledgeNaviArticle(page, cid)
 }

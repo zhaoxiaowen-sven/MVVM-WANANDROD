@@ -2,7 +2,6 @@ package com.androiddevs.wanandroid.ui
 
 import android.os.Bundle
 import android.view.View
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -10,8 +9,6 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupWithNavController
 import com.androiddevs.mvvmnewsapp.R
-import com.androiddevs.wanandroid.repo.HomeRepo
-import com.androiddevs.wanandroid.vm.HomeViewModel
 import kotlinx.android.synthetic.main.activity_home.drawerLayout
 import kotlinx.android.synthetic.main.activity_home.leftNav
 import kotlinx.android.synthetic.main.activity_home.toolbar
@@ -46,6 +43,7 @@ class HomeActivity : AppCompatActivity() {
                     showBottomNav()
                     toolbar.title = resources.getString(R.string.wan_home_title)
                 }
+
                 R.id.projectFragment -> {
                     showBottomNav()
                     toolbar.title = resources.getString(R.string.wan_project_title)
@@ -60,6 +58,12 @@ class HomeActivity : AppCompatActivity() {
                     toolbar.title = resources.getString(R.string.wan_article_title)
                     hideBottomNav()
                 }
+
+                R.id.knowledgeSiteFragment -> {
+                    toolbar.title = resources.getString(R.string.wan_article_navi_article)
+                    hideBottomNav()
+                }
+
                 else -> hideBottomNav()
             }
         }

@@ -9,7 +9,7 @@ import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.ProjectChildListAdapter
 import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.repo.ProjectRepo
-import com.androiddevs.wanandroid.ui.fragment.AbsPaginatedFragment
+import com.androiddevs.wanandroid.ui.fragment.base.AbsPaginatedFragment
 import com.androiddevs.wanandroid.vm.ProjectViewModel
 import kotlinx.android.synthetic.main.fragment_wan_project_child.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_project_child.rvList
@@ -90,6 +90,5 @@ class ProjectChildFragment constructor(private val curId : Int, private val pos 
             layoutManager = LinearLayoutManager(activity)
             addOnScrollListener(scrollListener)
         }
-        setUpLoadMoreView()
     }
 }

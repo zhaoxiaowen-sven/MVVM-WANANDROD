@@ -64,14 +64,14 @@ class KnowledgeNavLeftRvAdapter :
     }
 
     fun setChosen(position: Int) {
-        if (oldChosenPos != position) {
+        if (position >= 0 && oldChosenPos != position) {
             currentList[oldChosenPos].chosenState = false
             currentList[position].chosenState = true
             val diff = position - oldChosenPos
             if (diff > 0) {
-                notifyItemRangeChanged(oldChosenPos, diff)
+                notifyItemRangeChanged(oldChosenPos, diff + 1)
             } else {
-                notifyItemRangeChanged(position, abs(diff))
+                notifyItemRangeChanged(position, abs(diff) + 1)
             }
             oldChosenPos = position
         }

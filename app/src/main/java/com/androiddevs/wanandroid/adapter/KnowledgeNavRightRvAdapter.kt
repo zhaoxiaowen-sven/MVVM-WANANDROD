@@ -4,13 +4,15 @@ import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.androiddevs.mvvmnewsapp.R
+import com.androiddevs.wanandroid.models.navi.KnowledgeChild
 import com.androiddevs.wanandroid.models.navi.KnowledgeNavi
-import com.androiddevs.wanandroid.models.navi.NetNavi
-import kotlinx.android.synthetic.main.item_sys.view.tx_sys
+import kotlinx.android.synthetic.main.item_sys_rv.view.flex_sys
+import kotlinx.android.synthetic.main.item_sys_rv.view.tx_sys_rv
 import kotlin.math.abs
 
 class KnowledgeNavRightRvAdapter :
@@ -35,7 +37,7 @@ class KnowledgeNavRightRvAdapter :
     ): ViewHolder {
         return ViewHolder(
             LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_sys, parent, false)
+                .inflate(R.layout.item_sys_rv, parent, false)
         )
     }
 
@@ -43,23 +45,19 @@ class KnowledgeNavRightRvAdapter :
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = getItem(position)
         holder.itemView.apply {
-            //初始化
-            if (position == 0) {
-                if (oldChosenPos == -1) {
-                    oldChosenPos = 0
-                    item.chosenState = true
+            tx_sys_rv.text = item.name
+            flex_sys.removeAllViews()
+            item.children.forEach { knowledgeChild->
+                val layout = LayoutInflater.from(holder.itemView.context)
+                    .inflate(R.layout.item_flex, null, false)
+                val t = layout.findViewById<TextView>(R.id.tx_flex)
+                t.text = knowledgeChild.name
+                t.setOnClickListener {
+                    onItemClickListener?.let {
+                        it(knowledgeChild, position)
+                    }
                 }
-            }
-            tx_sys.text = item.name
-            if (item.chosenState) {
-                tx_sys.background = resources.getDrawable(R.drawable.shape_10dp_grey, null)
-            } else {
-                tx_sys.background = resources.getDrawable(R.drawable.shape_10dp_white, null)
-            }
-            setOnClickListener {
-                onItemClickListener?.let {
-                    it(item, position)
-                }
+                flex_sys.addView(layout)
             }
         }
     }
@@ -78,9 +76,9 @@ class KnowledgeNavRightRvAdapter :
         }
     }
 
-    private var onItemClickListener: ((KnowledgeNavi, Int) -> Unit)? = null
+    private var onItemClickListener: ((KnowledgeChild, Int) -> Unit)? = null
 
-    fun setOnItemClickListener(listener: (KnowledgeNavi, Int) -> Unit) {
+    fun setOnItemClickListener(listener: (KnowledgeChild, Int) -> Unit) {
         onItemClickListener = listener
     }
 }

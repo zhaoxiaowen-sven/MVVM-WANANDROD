@@ -1,10 +1,13 @@
 package com.androiddevs.wanandroid.api
 
+import com.androiddevs.wanandroid.models.article.WanArticlePage
 import com.androiddevs.wanandroid.models.article.WanResponse
 import com.androiddevs.wanandroid.models.navi.KnowledgeNavi
 import com.androiddevs.wanandroid.models.navi.NetNavi
 import retrofit2.Response
 import retrofit2.http.GET
+import retrofit2.http.Path
+import retrofit2.http.Query
 
 /**
  * @Author : zhaoxiaowen
@@ -15,8 +18,14 @@ import retrofit2.http.GET
  */
 interface NavigationApi {
     @GET("navi/json")
-    suspend fun getNetSiteNavigation() : Response<WanResponse<List<NetNavi>>>
+    suspend fun getNetSiteNavigation(): Response<WanResponse<List<NetNavi>>>
 
     @GET("tree/json")
-    suspend fun getKnowledgeNavigation() : Response<WanResponse<List<KnowledgeNavi>>>
+    suspend fun getKnowledgeNavigation(): Response<WanResponse<List<KnowledgeNavi>>>
+
+    @GET("article/list/{page}/json")
+    suspend fun getKnowledgeNaviArticle(
+        @Path("page") page: Int,
+        @Query("cid") cid: Int
+    ): Response<WanResponse<WanArticlePage>>
 }

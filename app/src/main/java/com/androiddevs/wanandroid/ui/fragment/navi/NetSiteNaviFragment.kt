@@ -35,7 +35,7 @@ class NetSiteNaviFragment : Fragment(R.layout.fragment_wan_netnavigation) {
     private fun setUpViewModel() {
         viewModel = (parentFragment as NavigationMainFragment).viewModel
 
-        viewModel.navigationCategory.observe(viewLifecycleOwner) { result ->
+        viewModel.netNavi.observe(viewLifecycleOwner) { result ->
             when (result) {
                 is ApiResult.Success -> {
                     result.result?.data0?.apply {

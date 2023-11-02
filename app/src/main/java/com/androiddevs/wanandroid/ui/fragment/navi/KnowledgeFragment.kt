@@ -1,18 +1,16 @@
 package com.androiddevs.wanandroid.ui.fragment.navi
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.AbsListView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.KnowledgeNavLeftRvAdapter
 import com.androiddevs.wanandroid.adapter.KnowledgeNavRightRvAdapter
-import com.androiddevs.wanandroid.adapter.NavigationLeftRvAdapter
-import com.androiddevs.wanandroid.adapter.NavigationRightRvAdapter
 import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.vm.NavigationViewModel
 import kotlinx.android.synthetic.main.fragment_wan_netnavigation.leftRv
@@ -30,7 +28,7 @@ class KnowledgeFragment : Fragment(R.layout.fragment_wan_netnavigation) {
         setUpRecyclerView()
         viewModel = (parentFragment as NavigationMainFragment).viewModel
 
-        viewModel.knowledgeCategory.observe(viewLifecycleOwner) { result ->
+        viewModel.knowledgeNavi.observe(viewLifecycleOwner) { result ->
             when (result) {
                 is ApiResult.Success -> {
                     result.result?.data0?.apply {
@@ -66,7 +64,10 @@ class KnowledgeFragment : Fragment(R.layout.fragment_wan_netnavigation) {
 
         rightAdapter = KnowledgeNavRightRvAdapter().apply {
             setOnItemClickListener { knowledgeNavi, i ->
-
+                val bundle = Bundle().apply {
+                    putSerializable("knowledgeNavArticle", knowledgeNavi)
+                }
+                findNavController().navigate(R.id.action_navigationMainFragment_to_knowledgeSiteFragment, bundle)
             }
         }
         rightRv.apply {

@@ -1,6 +1,7 @@
 package com.androiddevs.wanandroid.models.navi
 
 import com.androiddevs.wanandroid.models.article.Article
+import java.io.Serializable
 
 data class KnowledgeChild(
     val articleList: List<Article>,
@@ -18,4 +19,4 @@ data class KnowledgeChild(
     val type: Int,
     val userControlSetTop: Boolean,
     val visible: Int
-)
+) : Serializable
