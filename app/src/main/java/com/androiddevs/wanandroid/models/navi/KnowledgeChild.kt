@@ -1,9 +1,11 @@
-package com.androiddevs.wanandroid.models.knowledge
+package com.androiddevs.wanandroid.models.navi
 
-data class KnowledgeCategory(
-    val articleList: List<Any>,
+import com.androiddevs.wanandroid.models.article.Article
+
+data class KnowledgeChild(
+    val articleList: List<Article>,
     val author: String,
-    val children: List<Knowledge>,
+    val children: List<Any>,
     val courseId: Int,
     val cover: String,
     val desc: String,

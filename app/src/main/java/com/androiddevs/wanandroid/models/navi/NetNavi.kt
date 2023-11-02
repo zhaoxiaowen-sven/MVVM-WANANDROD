@@ -9,14 +9,10 @@ import com.androiddevs.wanandroid.models.article.Article
  * @Company : www.vivo.com
  * @Description :
  */
-data class Navi(
+data class NetNavi(
     val cid: Int,
     val name: String,
     val articles: List<Article>
 ) {
     var chosenState: Boolean = false
 }
-
-data class NaviContent(val chapterId: Int, val chapterName: String, val list: List<Article>)
-
-data class NaviIndex(val articleData: Article, var chosenState: Boolean = false)

@@ -31,7 +31,7 @@ class NavigationMainFragment : Fragment(R.layout.fragment_wan_navigation) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         l = arrayListOf("导航", "体系")
-        f = arrayListOf(NetNaviFragment(), KnowledgeFragment())
+        f = arrayListOf(NetSiteNaviFragment(), KnowledgeFragment())
         viewPager.adapter = NavigationVPAdapter(this, f)
         viewPager.offscreenPageLimit = 2
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->

@@ -8,10 +8,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.models.article.WanResponse
-import com.androiddevs.wanandroid.models.article.WanArticlePage
-import com.androiddevs.wanandroid.models.article.Article
-import com.androiddevs.wanandroid.models.knowledge.KnowledgeCategory
-import com.androiddevs.wanandroid.models.navi.Navi
+import com.androiddevs.wanandroid.models.navi.KnowledgeNavi
+import com.androiddevs.wanandroid.models.navi.NetNavi
 import com.androiddevs.wanandroid.repo.NavigationRepo
 import kotlinx.coroutines.launch
 import retrofit2.Response
@@ -23,7 +21,8 @@ import retrofit2.Response
  * @Company : www.vivo.com
  * @Description :
  */
-class NavigationViewModel(val app: Application, private val repo: NavigationRepo) : BaseViewModel(app) {
+class NavigationViewModel(val app: Application, private val repo: NavigationRepo) :
+    BaseViewModel(app) {
 
     class Factory(val app: Application, private val repo: NavigationRepo) :
         ViewModelProvider.Factory {
@@ -32,23 +31,22 @@ class NavigationViewModel(val app: Application, private val repo: NavigationRepo
             return NavigationViewModel(app, repo) as T
         }
     }
+
     // 分类数据
-    private val _navigationCategory = MutableLiveData<ApiResult<WanResponse<List<Navi>>>>()
-    val navigationCategory: LiveData<ApiResult<WanResponse<List<Navi>>>>
+    private val _navigationCategory = MutableLiveData<ApiResult<WanResponse<List<NetNavi>>>>()
+    val navigationCategory: LiveData<ApiResult<WanResponse<List<NetNavi>>>>
         get() = _navigationCategory
 
     // 文章数据
-    private val _knowledgeCategory = MutableLiveData<ApiResult<WanResponse<KnowledgeCategory>>>()
-    val knowledgeCategory: LiveData<ApiResult<WanResponse<KnowledgeCategory>>>
+    private val _knowledgeCategory = MutableLiveData<ApiResult<WanResponse<List<KnowledgeNavi>>>>()
+    val knowledgeCategory: LiveData<ApiResult<WanResponse<List<KnowledgeNavi>>>>
         get() = _knowledgeCategory
-    private var wanResponse: WanResponse<WanArticlePage>? = null
-    private var pageIndex = 0
 
-     fun getNavigation() = viewModelScope.launch {
+    fun getNetSiteNavi() = viewModelScope.launch {
         _navigationCategory.postValue(ApiResult.Loading())
         try {
             if (hasInternetConnection()) {
-                val result = repo.getNavigation()
+                val result = repo.getNetSiteNavigation()
                 _navigationCategory.postValue(handleCategoryResponse(result))
             } else {
                 _navigationCategory.postValue(ApiResult.Error(null, "no network"))
@@ -58,8 +56,7 @@ class NavigationViewModel(val app: Application, private val repo: NavigationRepo
         }
     }
 
-
-    private fun handleCategoryResponse(result: Response<WanResponse<List<Navi>>>): ApiResult<WanResponse<List<Navi>>> {
+    private fun handleCategoryResponse(result: Response<WanResponse<List<NetNavi>>>): ApiResult<WanResponse<List<NetNavi>>> {
         if (result.isSuccessful) {
             result.body()?.let { response ->
                 return (ApiResult.Success(response))
@@ -68,11 +65,11 @@ class NavigationViewModel(val app: Application, private val repo: NavigationRepo
         return ApiResult.Error(null, result.message())
     }
 
-    fun getProjectArticles(id: Int) = viewModelScope.launch {
+    fun getKnowledgeNavi() = viewModelScope.launch {
         _knowledgeCategory.postValue(ApiResult.Loading())
         try {
             if (hasInternetConnection()) {
-                val result = repo.getKnowledgeCategory()
+                val result = repo.getKnowledgeNavigation()
                 _knowledgeCategory.postValue(handleKnowledgeResponse(result))
             } else {
                 _knowledgeCategory.postValue(ApiResult.Error(null, "no network"))
@@ -82,7 +79,7 @@ class NavigationViewModel(val app: Application, private val repo: NavigationRepo
         }
     }
 
-    private fun handleKnowledgeResponse(result: Response<WanResponse<KnowledgeCategory>>): ApiResult<WanResponse<KnowledgeCategory>> {
+    private fun handleKnowledgeResponse(result: Response<WanResponse<List<KnowledgeNavi>>>): ApiResult<WanResponse<List<KnowledgeNavi>>> {
         if (result.isSuccessful) {
             result.body()?.let { response ->
 //                pageIndex++

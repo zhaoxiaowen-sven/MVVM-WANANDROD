@@ -8,22 +8,22 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.androiddevs.mvvmnewsapp.R
-import com.androiddevs.wanandroid.models.navi.Navi
-import com.androiddevs.wanandroid.models.navi.NaviIndex
+import com.androiddevs.wanandroid.models.navi.NetNavi
 import kotlinx.android.synthetic.main.item_sys.view.tx_sys
+import kotlin.math.abs
 
 class NavigationLeftRvAdapter :
-    ListAdapter<Navi, NavigationLeftRvAdapter.ViewHolder>(DifferCallBack()) {
+    ListAdapter<NetNavi, NavigationLeftRvAdapter.ViewHolder>(DifferCallBack()) {
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 
     private var oldChosenPos: Int = -1
 
-    class DifferCallBack : DiffUtil.ItemCallback<Navi>() {
-        override fun areItemsTheSame(oldItem: Navi, newItem: Navi): Boolean {
+    class DifferCallBack : DiffUtil.ItemCallback<NetNavi>() {
+        override fun areItemsTheSame(oldItem: NetNavi, newItem: NetNavi): Boolean {
             return oldItem.cid == newItem.cid
         }
 
-        override fun areContentsTheSame(oldItem: Navi, newItem: Navi): Boolean {
+        override fun areContentsTheSame(oldItem: NetNavi, newItem: NetNavi): Boolean {
             return oldItem == newItem
         }
     }
@@ -65,22 +65,21 @@ class NavigationLeftRvAdapter :
 
     fun setChosen(position: Int) {
         if (oldChosenPos != position) {
-//            currentList[oldChosenPos].chosenState = false
-//            currentList[position].chosenState = true
-            currentList.forEach {
-                it.chosenState = false
-            }
+            currentList[oldChosenPos].chosenState = false
             currentList[position].chosenState = true
-//            notifyItemChanged(position)
-//            notifyItemChanged(oldChosenPos)
+            val diff = position - oldChosenPos
+            if (diff > 0) {
+                notifyItemRangeChanged(oldChosenPos, diff + 1)
+            } else {
+                notifyItemRangeChanged(position, abs(diff) + 1)
+            }
             oldChosenPos = position
-            notifyDataSetChanged()
         }
     }
 
-    private var onItemClickListener: ((Navi, Int) -> Unit)? = null
+    private var onItemClickListener: ((NetNavi, Int) -> Unit)? = null
 
-    fun setOnItemClickListener(listener: (Navi, Int) -> Unit) {
+    fun setOnItemClickListener(listener: (NetNavi, Int) -> Unit) {
         onItemClickListener = listener
     }
 }

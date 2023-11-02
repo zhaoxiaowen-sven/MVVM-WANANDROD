@@ -12,6 +12,6 @@
         android:title="@string/wan_project_title" />
     <item
         android:id="@+id/navigationMainFragment"
-        android:icon="@drawable/ic_all_news"
+        android:icon="@drawable/baseline_navigation_24"
         android:title="@string/wan_article_navi" />
 </menu>

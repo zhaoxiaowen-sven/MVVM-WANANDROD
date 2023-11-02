@@ -13,7 +13,7 @@ import com.androiddevs.wanandroid.api.WanApiFactory
 class NavigationRepo {
     private val api = WanApiFactory.create(NavigationApi::class.java)
 
-    suspend fun getNavigation() = api.getNavigation()
+    suspend fun getNetSiteNavigation() = api.getNetSiteNavigation()
 
-    suspend fun getKnowledgeCategory() = api.getKnowledgeCategory()
+    suspend fun getKnowledgeNavigation() = api.getKnowledgeNavigation()
 }

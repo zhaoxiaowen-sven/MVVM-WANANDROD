@@ -1,11 +1,9 @@
-package com.androiddevs.wanandroid.models.knowledge
+package com.androiddevs.wanandroid.models.navi
 
-import com.androiddevs.wanandroid.models.article.Article
-
-data class Knowledge(
-    val articleList: List<Article>,
+data class KnowledgeNavi(
+    val articleList: List<Any>,
     val author: String,
-    val children: List<Any>,
+    val children: List<KnowledgeChild>,
     val courseId: Int,
     val cover: String,
     val desc: String,
@@ -18,4 +16,6 @@ data class Knowledge(
     val type: Int,
     val userControlSetTop: Boolean,
     val visible: Int
-)
+) {
+    var chosenState = false
+}

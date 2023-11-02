@@ -10,22 +10,21 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.models.article.Article
-import com.androiddevs.wanandroid.models.navi.Navi
-import com.androiddevs.wanandroid.models.navi.NaviContent
+import com.androiddevs.wanandroid.models.navi.NetNavi
 import kotlinx.android.synthetic.main.item_sys_rv.view.flex_sys
 import kotlinx.android.synthetic.main.item_sys_rv.view.tx_sys_rv
 
 class NavigationRightRvAdapter :
-    ListAdapter<Navi, NavigationRightRvAdapter.ViewHolder>(DifferCallBack()) {
+    ListAdapter<NetNavi, NavigationRightRvAdapter.ViewHolder>(DifferCallBack()) {
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 
-    class DifferCallBack : DiffUtil.ItemCallback<Navi>() {
-        override fun areItemsTheSame(oldItem: Navi, newItem: Navi): Boolean {
+    class DifferCallBack : DiffUtil.ItemCallback<NetNavi>() {
+        override fun areItemsTheSame(oldItem: NetNavi, newItem: NetNavi): Boolean {
             return oldItem.cid == newItem.cid
         }
 
-        override fun areContentsTheSame(oldItem: Navi, newItem: Navi): Boolean {
+        override fun areContentsTheSame(oldItem: NetNavi, newItem: NetNavi): Boolean {
             return oldItem == newItem
         }
     }
