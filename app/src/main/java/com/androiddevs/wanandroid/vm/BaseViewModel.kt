@@ -7,6 +7,7 @@ import android.net.NetworkCapabilities
 import android.os.Build
 import androidx.lifecycle.AndroidViewModel
 import com.androiddevs.mvvmnewsapp.NewsApplication
+import javax.inject.Inject
 
 /**
  * @Author : zhaoxiaowen
@@ -15,7 +16,7 @@ import com.androiddevs.mvvmnewsapp.NewsApplication
  * @Company : www.vivo.com
  * @Description :
  */
-open class BaseViewModel(app: Application) : AndroidViewModel(app) {
+open class BaseViewModel (app: Application) : AndroidViewModel(app) {
 
     fun hasInternetConnection(): Boolean {
         val connectivityManager =

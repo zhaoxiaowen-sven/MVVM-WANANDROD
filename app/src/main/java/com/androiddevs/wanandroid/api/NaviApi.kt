@@ -16,7 +16,7 @@ import retrofit2.http.Query
  * @Company : www.vivo.NavigationRepo
  * @Description :
  */
-interface NavigationApi {
+interface NaviApi {
     @GET("navi/json")
     suspend fun getNetSiteNavigation(): Response<WanResponse<List<NetNavi>>>
 

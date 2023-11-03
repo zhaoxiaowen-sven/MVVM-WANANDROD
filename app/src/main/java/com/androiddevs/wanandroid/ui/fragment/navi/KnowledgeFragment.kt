@@ -13,6 +13,7 @@ import com.androiddevs.wanandroid.adapter.KnowledgeNavLeftRvAdapter
 import com.androiddevs.wanandroid.adapter.KnowledgeNavRightRvAdapter
 import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.vm.NavigationViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_netnavigation.leftRv
 import kotlinx.android.synthetic.main.fragment_wan_netnavigation.rightRv
 
@@ -67,7 +68,10 @@ class KnowledgeFragment : Fragment(R.layout.fragment_wan_netnavigation) {
                 val bundle = Bundle().apply {
                     putSerializable("knowledgeNavArticle", knowledgeNavi)
                 }
-                findNavController().navigate(R.id.action_navigationMainFragment_to_knowledgeSiteFragment, bundle)
+                findNavController().navigate(
+                    R.id.action_navigationMainFragment_to_knowledgeSiteFragment,
+                    bundle
+                )
             }
         }
         rightRv.apply {

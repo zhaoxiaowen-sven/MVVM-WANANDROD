@@ -3,15 +3,16 @@ package com.androiddevs.wanandroid.vm
 import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.androiddevs.wanandroid.api.ApiResult
-import com.androiddevs.wanandroid.models.article.WanResponse
 import com.androiddevs.wanandroid.models.article.WanArticlePage
+import com.androiddevs.wanandroid.models.article.WanResponse
 import com.androiddevs.wanandroid.repo.HomeRepo
+import dagger.Lazy
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import retrofit2.Response
+import javax.inject.Inject
 
 /**
  * @Author : zhaoxiaowen
@@ -20,15 +21,17 @@ import retrofit2.Response
  * @Company : www.vivo.com
  * @Description :
  */
-class HomeViewModel(val app: Application, private val homeRepo: HomeRepo) : BaseViewModel(app) {
+@HiltViewModel
+class HomeViewModel @Inject constructor(val app: Application, private val homeRepo: HomeRepo) :
+    BaseViewModel(app) {
 
-    class HomeViewModelFactory(val app: Application, private val homeRepo: HomeRepo) :
-        ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return HomeViewModel(app, homeRepo) as T
-        }
-    }
+//    class HomeViewModelFactory(val app: Application, private val homeRepo: HomeRepo) :
+//        ViewModelProvider.Factory {
+//        @Suppress("UNCHECKED_CAST")
+//        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+//            return HomeViewModel(app, homeRepo) as T
+//        }
+//    }
 
     private val _homePageData = MutableLiveData<ApiResult<WanResponse<WanArticlePage>>>()
     val homePageData: LiveData<ApiResult<WanResponse<WanArticlePage>>>

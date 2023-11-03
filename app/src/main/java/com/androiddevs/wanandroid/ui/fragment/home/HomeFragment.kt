@@ -1,4 +1,4 @@
-package com.androiddevs.wanandroid.ui.fragment
+package com.androiddevs.wanandroid.ui.fragment.home
 
 import android.os.Bundle
 import android.util.Log
@@ -11,9 +11,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.HomeListAdapter
 import com.androiddevs.wanandroid.api.ApiResult
-import com.androiddevs.wanandroid.repo.HomeRepo
 import com.androiddevs.wanandroid.ui.fragment.base.AbsPaginatedFragment
 import com.androiddevs.wanandroid.vm.HomeViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_home.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
 
@@ -24,12 +24,13 @@ import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
  * @Company : www.vivo.com
  * @Description :
  */
+
+@AndroidEntryPoint
 class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
 
     val TAG = "HomeFragment"
-    private val viewModel: HomeViewModel by viewModels {
-        HomeViewModel.HomeViewModelFactory(app = activity?.application!!, homeRepo = HomeRepo())
-    }
+    private val viewModel: HomeViewModel by viewModels()
+
     lateinit var rvAdapter: HomeListAdapter
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

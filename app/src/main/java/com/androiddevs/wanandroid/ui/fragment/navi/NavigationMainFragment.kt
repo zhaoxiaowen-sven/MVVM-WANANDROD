@@ -6,9 +6,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.NavigationVPAdapter
-import com.androiddevs.wanandroid.repo.NavigationRepo
 import com.androiddevs.wanandroid.vm.NavigationViewModel
 import com.google.android.material.tabs.TabLayoutMediator
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_project.tabLayout
 import kotlinx.android.synthetic.main.fragment_wan_project.viewPager
 
@@ -19,11 +19,10 @@ import kotlinx.android.synthetic.main.fragment_wan_project.viewPager
  * @Company : www.vivo.com
  * @Description :
  */
+@AndroidEntryPoint
 class NavigationMainFragment : Fragment(R.layout.fragment_wan_navigation) {
 
-    val viewModel: NavigationViewModel by viewModels {
-        NavigationViewModel.Factory(app = activity?.application!!, repo = NavigationRepo())
-    }
+    val viewModel: NavigationViewModel by viewModels()
 
     lateinit var l: MutableList<String>
     lateinit var f: MutableList<Fragment>

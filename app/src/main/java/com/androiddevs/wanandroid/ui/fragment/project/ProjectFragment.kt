@@ -11,10 +11,12 @@ import com.androiddevs.wanandroid.models.project.ProjectCategory
 import com.androiddevs.wanandroid.repo.ProjectRepo
 import com.androiddevs.wanandroid.vm.ProjectViewModel
 import com.google.android.material.tabs.TabLayoutMediator
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_project.errorView
 import kotlinx.android.synthetic.main.fragment_wan_project.progressBar
 import kotlinx.android.synthetic.main.fragment_wan_project.tabLayout
 import kotlinx.android.synthetic.main.fragment_wan_project.viewPager
+import javax.inject.Inject
 
 /**
  * @Author : zhaoxiaowen
@@ -23,13 +25,12 @@ import kotlinx.android.synthetic.main.fragment_wan_project.viewPager
  * @Company : www.vivo.com
  * @Description :
  */
+@AndroidEntryPoint
 class ProjectFragment : Fragment(R.layout.fragment_wan_project) {
 
     val TAG = "ProjectFragment"
 
-    private val viewModel: ProjectViewModel by viewModels {
-         ProjectViewModel.ProjectViewModelFactory(app = activity?.application!!, repo = ProjectRepo())
-    }
+    private val viewModel: ProjectViewModel by viewModels()
 
     private var fragmentTitle: MutableList<String> = arrayListOf()
     private var fragmentCid: MutableList<Int> = arrayListOf()

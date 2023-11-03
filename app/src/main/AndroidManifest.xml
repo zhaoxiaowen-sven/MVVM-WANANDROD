@@ -23,6 +23,8 @@
             </intent-filter>
         </activity>
         <activity android:name=".ui.NewsActivity" />
+
+        <service android:name="com.androiddevs.wanandroid.hilt.MyService" />
     </application>
 
 </manifest>

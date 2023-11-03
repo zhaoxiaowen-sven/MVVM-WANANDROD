@@ -2,19 +2,19 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:id="@+id/homeFragment"
+        android:id="@+id/menu_homeFragment"
         android:icon="@drawable/ic_breaking_news"
         android:textSize="12sp"
-        android:title="@string/wan_home_title" />
+        android:title="newsMvvM" />
 
-  <item
-        android:id="@+id/projectFragment"
-        android:icon="@drawable/ic_favorite"
-        android:textSize="12sp"
-        android:title="@string/wan_project_title" />
+<!--  <item-->
+<!--        android:id="@+id/menu_projectFragment"-->
+<!--        android:icon="@drawable/ic_favorite"-->
+<!--        android:textSize="12sp"-->
+<!--        android:title="@string/wan_project_title" />-->
 
-    <item
-        android:id="@+id/navigationMainFragment"
-        android:icon="@drawable/baseline_navigation_24"
-        android:title="@string/wan_article_navi" />
+<!--    <item-->
+<!--        android:id="@+id/menu_navigationMainFragment"-->
+<!--        android:icon="@drawable/baseline_navigation_24"-->
+<!--        android:title="@string/wan_article_navi" />-->
 </menu>

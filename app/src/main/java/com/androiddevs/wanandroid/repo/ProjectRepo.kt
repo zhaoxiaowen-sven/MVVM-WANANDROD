@@ -1,7 +1,6 @@
 package com.androiddevs.wanandroid.repo
 
 import com.androiddevs.wanandroid.api.ProjectApi
-import com.androiddevs.wanandroid.api.WanApiFactory
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -13,13 +12,12 @@ import retrofit2.http.Query
  * @Company : www.vivo.com
  * @Description :
  */
-class ProjectRepo {
-    private val projectApi = WanApiFactory.create(ProjectApi::class.java)
+class ProjectRepo(private val api: ProjectApi) {
 
     @GET("project/tree/json")
-    suspend fun getProjectCategory() = projectApi.getProjectCategory()
+    suspend fun getProjectCategory() = api.getProjectCategory()
 
     @GET("project/list/{page}/json")
     suspend fun getProjectArticles(@Query("cid") id: Int, @Path("page") page: Int) =
-        projectApi.getProject(page, id)
+        api.getProject(page, id)
 }

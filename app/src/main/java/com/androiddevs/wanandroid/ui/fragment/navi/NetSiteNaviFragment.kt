@@ -14,16 +14,15 @@ import com.androiddevs.wanandroid.adapter.NavigationLeftRvAdapter
 import com.androiddevs.wanandroid.adapter.NavigationRightRvAdapter
 import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.vm.NavigationViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_netnavigation.leftRv
 import kotlinx.android.synthetic.main.fragment_wan_netnavigation.rightRv
-
 class NetSiteNaviFragment : Fragment(R.layout.fragment_wan_netnavigation) {
 
     private lateinit var leftAdapter: NavigationLeftRvAdapter
     private lateinit var rightAdapter: NavigationRightRvAdapter
     private lateinit var rightLayoutManager: LinearLayoutManager
     private lateinit var viewModel: NavigationViewModel
-
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -42,7 +41,6 @@ class NetSiteNaviFragment : Fragment(R.layout.fragment_wan_netnavigation) {
                         // 左边的导航取每个集合第一个数据
                         leftAdapter.submitList(this.toList())
                         // 右边的导航取每个集合第一个数据
-                        Log.i("zxw", "this list = $this")
                         rightAdapter.submitList(this.toList())
                     }
                 }

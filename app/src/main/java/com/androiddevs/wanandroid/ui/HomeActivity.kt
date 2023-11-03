@@ -1,5 +1,6 @@
 package com.androiddevs.wanandroid.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
@@ -9,6 +10,8 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupWithNavController
 import com.androiddevs.mvvmnewsapp.R
+import com.androiddevs.mvvmnewsapp.ui.NewsActivity
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_home.drawerLayout
 import kotlinx.android.synthetic.main.activity_home.leftNav
 import kotlinx.android.synthetic.main.activity_home.toolbar
@@ -21,6 +24,7 @@ import kotlinx.android.synthetic.main.activity_news.bottomNav
  * @Company : www.vivo.com
  * @Description :
  */
+@AndroidEntryPoint
 class HomeActivity : AppCompatActivity() {
 
     private lateinit var navHostFragment: NavHostFragment
@@ -71,6 +75,19 @@ class HomeActivity : AppCompatActivity() {
         toolbar.setupWithNavController(navController, appBarConfiguration)
         leftNav.setupWithNavController(navController)
         bottomNav.setupWithNavController(navHostFragment.navController)
+
+        toolbar.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.menu_homeFragment -> {
+                    startActivity(Intent(this@HomeActivity, NewsActivity::class.java))
+                }
+
+                else -> {
+
+                }
+            }
+            true
+        }
     }
 
     private fun showBottomNav() {

@@ -1,26 +1,7 @@
 package com.androiddevs.wanandroid.ui.fragment.navi
 
-import android.os.Bundle
-import android.util.Log
-import android.view.View
-import android.widget.AbsListView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.androiddevs.mvvmnewsapp.R
-import com.androiddevs.wanandroid.adapter.NavigationLeftRvAdapter
-import com.androiddevs.wanandroid.adapter.NavigationRightRvAdapter
-import com.androiddevs.wanandroid.adapter.NavigationVPAdapter
-import com.androiddevs.wanandroid.api.ApiResult
-import com.androiddevs.wanandroid.repo.NavigationRepo
-import com.androiddevs.wanandroid.vm.NavigationViewModel
-import com.google.android.material.tabs.TabLayoutMediator
-import kotlinx.android.synthetic.main.fragment_wan_netnavigation.leftRv
-import kotlinx.android.synthetic.main.fragment_wan_netnavigation.rightRv
-import kotlinx.android.synthetic.main.fragment_wan_project.tabLayout
-import kotlinx.android.synthetic.main.fragment_wan_project.viewPager
 
 /**
  * @Author : zhaoxiaowen

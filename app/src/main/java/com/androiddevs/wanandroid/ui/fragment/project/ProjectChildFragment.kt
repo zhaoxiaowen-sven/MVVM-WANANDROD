@@ -11,6 +11,7 @@ import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.repo.ProjectRepo
 import com.androiddevs.wanandroid.ui.fragment.base.AbsPaginatedFragment
 import com.androiddevs.wanandroid.vm.ProjectViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_project_child.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_project_child.rvList
 
@@ -21,17 +22,13 @@ import kotlinx.android.synthetic.main.fragment_wan_project_child.rvList
  * @Company : www.vivo.com
  * @Description :
  */
+@AndroidEntryPoint
 class ProjectChildFragment constructor(private val curId : Int, private val pos : Int) :
     AbsPaginatedFragment(contentLayoutId = R.layout.fragment_wan_project_child) {
 
     constructor(): this(0,0)
 
-    private val viewModel: ProjectViewModel by viewModels {
-        ProjectViewModel.ProjectViewModelFactory(
-            app = activity?.application!!,
-            repo = ProjectRepo()
-        )
-    }
+    private val viewModel: ProjectViewModel by viewModels()
 
     companion object {
         fun newInstance(cid: Int, pos : Int): ProjectChildFragment {

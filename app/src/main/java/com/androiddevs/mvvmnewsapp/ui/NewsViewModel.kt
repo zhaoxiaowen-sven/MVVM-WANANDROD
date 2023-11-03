@@ -11,15 +11,15 @@ import android.os.Build
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.androiddevs.mvvmnewsapp.NewsApplication
+import com.androiddevs.mvvmnewsapp.api.Resource
 import com.androiddevs.mvvmnewsapp.models.Article
 import com.androiddevs.mvvmnewsapp.models.NewsResponse
-import com.androiddevs.mvvmnewsapp.api.Resource
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.launch
 import retrofit2.Response
+import javax.inject.Inject
 
 /**
  * @Author : zhaoxiaowen
@@ -28,8 +28,12 @@ import retrofit2.Response
  * @Company : www.vivo.com
  * @Description :
  */
-class NewsViewModel(val app: Application, private val newRepository: NewsRepository) :
-    AndroidViewModel(app) {
+
+@HiltViewModel
+class NewsViewModel @Inject constructor(
+    private val app: Application,
+    private val newRepository: NewsRepository
+) : AndroidViewModel(app) {
 
     val TAG = "NewsViewModel"
 
@@ -54,7 +58,7 @@ class NewsViewModel(val app: Application, private val newRepository: NewsReposit
 
     fun searchNews(query: String) {
         viewModelScope.launch {
-           safeSearchNewsCall(query)
+            safeSearchNewsCall(query)
         }
     }
 
@@ -139,7 +143,7 @@ class NewsViewModel(val app: Application, private val newRepository: NewsReposit
 
     private fun hasInternetConnection(): Boolean {
         val connectivityManager =
-            getApplication<NewsApplication>().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+            app.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             val activeNetWork = connectivityManager.activeNetwork ?: return false
@@ -165,14 +169,14 @@ class NewsViewModel(val app: Application, private val newRepository: NewsReposit
         return false
     }
 
-    class NewViewModelFactory(
-        private val newsRepository: NewsRepository,
-        private val app: Application
-    ) :
-        ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return NewsViewModel(app, newsRepository) as T
-        }
-    }
+//    class NewViewModelFactory(
+//        private val newsRepository: NewsRepository,
+//        private val app: Application
+//    ) :
+//        ViewModelProvider.Factory {
+//        @Suppress("UNCHECKED_CAST")
+//        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+//            return NewsViewModel(app, newsRepository) as T
+//        }
+//    }
 }

@@ -3,6 +3,9 @@ package com.androiddevs.mvvmnewsapp
 import android.app.Application
 import com.androiddevs.mvvmnewsapp.ui.NewsRepository
 import com.androiddevs.mvvmnewsapp.db.ArticleDataBase
+import dagger.hilt.android.AndroidEntryPoint
+import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
 
 /**
  * @Author : zhaoxiaowen
@@ -11,13 +14,17 @@ import com.androiddevs.mvvmnewsapp.db.ArticleDataBase
  * @Company : www.vivo.com
  * @Description :
  */
+@HiltAndroidApp
 class NewsApplication : Application() {
 
-    val dataBase by lazy {
-        ArticleDataBase(this)
-    }
-
-    val repository by lazy {
-        NewsRepository(dataBase)
-    }
+//    @Inject
+//    lateinit var dataBase: ArticleDataBase
+//    val dataBase by lazy {
+//        ArticleDataBase(this)
+//    }
+////    @Inject
+////    lateinit var repository: NewsRepository
+//    val repository by lazy {
+//        NewsRepository(dataBase)
+//    }
 }

@@ -11,8 +11,10 @@ import com.androiddevs.wanandroid.models.article.WanResponse
 import com.androiddevs.wanandroid.models.article.WanArticlePage
 import com.androiddevs.wanandroid.models.project.ProjectCategory
 import com.androiddevs.wanandroid.repo.ProjectRepo
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import retrofit2.Response
+import javax.inject.Inject
 
 /**
  * @Author : zhaoxiaowen
@@ -21,15 +23,16 @@ import retrofit2.Response
  * @Company : www.vivo.com
  * @Description :
  */
-class ProjectViewModel(val app: Application, private val repo: ProjectRepo) : BaseViewModel(app) {
+@HiltViewModel
+class ProjectViewModel @Inject constructor(val app: Application, private val repo: ProjectRepo) : BaseViewModel(app) {
 
-    class ProjectViewModelFactory(val app: Application, private val repo: ProjectRepo) :
-        ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return ProjectViewModel(app, repo) as T
-        }
-    }
+//    class ProjectViewModelFactory(val app: Application, private val repo: ProjectRepo) :
+//        ViewModelProvider.Factory {
+//        @Suppress("UNCHECKED_CAST")
+//        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+//            return ProjectViewModel(app, repo) as T
+//        }
+//    }
     // 分类数据
     private val _projectCategory = MutableLiveData<ApiResult<WanResponse<List<ProjectCategory>>>>()
     val projectCategory: LiveData<ApiResult<WanResponse<List<ProjectCategory>>>>
