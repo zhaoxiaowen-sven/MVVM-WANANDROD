@@ -37,7 +37,7 @@ class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
 
     private val viewModel: HomeViewModel by viewModels()
 
-    lateinit var rvAdapter: HomeListAdapter
+    private lateinit var rvAdapter: HomeListAdapter
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         Log.i(TAG, "onViewCreated")
@@ -48,10 +48,16 @@ class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
             }
             findNavController().navigate(R.id.action_homeFragment_to_articleDetailFragment, bundle)
         }
+        setUpViewModel()
+        viewModel.getHomeArticles()
+    }
 
+    private fun setUpViewModel() {
         lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.CREATED) {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+//                Log.i(TAG, "repeat ")
                 viewModel.homePageData.collect {
+//                Log.i(TAG, "collect ")
                     when (it) {
                         is ApiResult.Success -> {
                             hideProgressBar()
@@ -92,6 +98,7 @@ class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
 
     private fun setUpRecyclerView() {
         rvAdapter = HomeListAdapter()
+//        Log.i("zxw", "rvAdapter = $rvAdapter")
         rvHome.apply {
             adapter = rvAdapter
             layoutManager = LinearLayoutManager(activity)

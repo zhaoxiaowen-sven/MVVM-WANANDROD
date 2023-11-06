@@ -43,10 +43,6 @@ class HomeViewModel @Inject constructor(val app: Application, private val homeRe
 
     private var homePageIndex = 0
 
-    init {
-        getHomeArticles()
-    }
-
     fun getHomeArticles() {
         viewModelScope.launch {
             _homePageData.value = ApiResult.Loading()
