@@ -7,7 +7,8 @@ import android.net.NetworkCapabilities
 import android.os.Build
 import androidx.lifecycle.AndroidViewModel
 import com.androiddevs.mvvmnewsapp.NewsApplication
-import javax.inject.Inject
+import com.androiddevs.wanandroid.api.ApiResult
+import retrofit2.Response
 
 /**
  * @Author : zhaoxiaowen
@@ -16,7 +17,49 @@ import javax.inject.Inject
  * @Company : www.vivo.com
  * @Description :
  */
-open class BaseViewModel (app: Application) : AndroidViewModel(app) {
+open class BaseViewModel(app: Application) : AndroidViewModel(app) {
+
+    suspend fun <T> getData(block: suspend () -> Response<T>): ApiResult<T> {
+        runCatching {
+            if (hasInternetConnection()) {
+                block()
+            } else {
+                throw Exception("no network")
+            }
+        }.onSuccess {
+            return handleResponse(it)
+        }.onFailure {
+            return handleError(it)
+        }
+        return ApiResult.Error(null, "empty result")
+//        return try {
+//            if (hasInternetConnection()) {
+//                handleResponse(block())
+//            } else {
+//                ApiResult.Error(null, "no network")
+//            }
+//        } catch (e: Exception) {
+//            ApiResult.Error(null, e.message.toString())
+//        }
+    }
+
+    private fun <T> handleError(it: Throwable): ApiResult<T> {
+       return ApiResult.Error(null, "${it.message}")
+    }
+
+    private fun <T> handleResponse(response: Response<T>): ApiResult<T> {
+        if (response.isSuccessful) {
+            response.body()?.let { body ->
+                handleResponseResult(body)
+            }
+        }
+        return ApiResult.Error(null, response.message())
+    }
+
+     fun <T> handleResponseResult(body: T) : T? {
+         return null
+     }
+
 
     fun hasInternetConnection(): Boolean {
         val connectivityManager =
