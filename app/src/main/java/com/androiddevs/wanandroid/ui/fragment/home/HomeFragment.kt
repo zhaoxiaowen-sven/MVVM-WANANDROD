@@ -5,7 +5,9 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Observer
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.androiddevs.mvvmnewsapp.R
@@ -16,6 +18,7 @@ import com.androiddevs.wanandroid.vm.HomeViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_home.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
+import kotlinx.coroutines.launch
 
 /**
  * @Author : zhaoxiaowen
@@ -28,12 +31,16 @@ import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
 @AndroidEntryPoint
 class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
 
-    val TAG = "HomeFragment"
+    companion object {
+        const val TAG = "HomeFragment"
+    }
+
     private val viewModel: HomeViewModel by viewModels()
 
     lateinit var rvAdapter: HomeListAdapter
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        Log.i(TAG, "onViewCreated")
         setUpRecyclerView()
         rvAdapter.setOnItemClickListener {
             val bundle = Bundle().apply {
@@ -42,31 +49,37 @@ class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
             findNavController().navigate(R.id.action_homeFragment_to_articleDetailFragment, bundle)
         }
 
-        viewModel.homePageData.observe(viewLifecycleOwner, Observer {
-            when (it) {
-                is ApiResult.Success -> {
-                    hideProgressBar()
-                    it.result?.let { response ->
-                        rvAdapter.submitList(response.data0.articles.toList())
-                        isLastPage = response.data0.curPage == response.data0.pageCount
-                    }
-                }
+        lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.CREATED) {
+                viewModel.homePageData.collect {
+                    when (it) {
+                        is ApiResult.Success -> {
+                            hideProgressBar()
+                            it.result?.let { response ->
+                                rvAdapter.submitList(response.data0.articles.toList())
+                                isLastPage = response.data0.curPage == response.data0.pageCount
+                            }
+                        }
 
-                is ApiResult.Error -> {
-                    hideProgressBar()
-                    it.message?.let { message ->
-                        Log.e(TAG, "An error occured = $message")
-                        Toast.makeText(activity, "An error occured  = $message", Toast.LENGTH_SHORT)
-                            .show()
-                    }
-                }
+                        is ApiResult.Error -> {
+                            hideProgressBar()
+                            it.message?.let { message ->
+                                Log.e(TAG, "An error occured = $message")
+                                Toast.makeText(
+                                    activity,
+                                    "An error occured  = $message",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
 
-                is ApiResult.Loading -> {
-                    showProgressBar()
+                        is ApiResult.Loading -> {
+                            showProgressBar()
+                        }
+                    }
                 }
             }
-
-        })
+        }
     }
 
     override fun loadMore() {

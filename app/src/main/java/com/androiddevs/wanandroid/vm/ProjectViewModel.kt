@@ -12,6 +12,8 @@ import com.androiddevs.wanandroid.models.article.WanArticlePage
 import com.androiddevs.wanandroid.models.project.ProjectCategory
 import com.androiddevs.wanandroid.repo.ProjectRepo
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import retrofit2.Response
 import javax.inject.Inject
@@ -34,28 +36,30 @@ class ProjectViewModel @Inject constructor(val app: Application, private val rep
 //        }
 //    }
     // 分类数据
-    private val _projectCategory = MutableLiveData<ApiResult<WanResponse<List<ProjectCategory>>>>()
-    val projectCategory: LiveData<ApiResult<WanResponse<List<ProjectCategory>>>>
+    private val _projectCategory = MutableStateFlow<ApiResult<WanResponse<List<ProjectCategory>>>>(ApiResult.Loading())
+    val projectCategory: StateFlow<ApiResult<WanResponse<List<ProjectCategory>>>>
         get() = _projectCategory
 
     // 文章数据
-    private val _projectArticle = MutableLiveData<ApiResult<WanResponse<WanArticlePage>>>()
-    val projectArticle: LiveData<ApiResult<WanResponse<WanArticlePage>>>
+    private val _projectArticle = MutableStateFlow<ApiResult<WanResponse<WanArticlePage>>>(ApiResult.Loading())
+    val projectArticle: StateFlow<ApiResult<WanResponse<WanArticlePage>>>
         get() = _projectArticle
+
+
     private var wanResponse: WanResponse<WanArticlePage>? = null
     private var pageIndex = 0
 
      fun getProjectCategory() = viewModelScope.launch {
-        _projectCategory.postValue(ApiResult.Loading())
+        _projectCategory.value = ApiResult.Loading()
         try {
             if (hasInternetConnection()) {
                 val result = repo.getProjectCategory()
-                _projectCategory.postValue(handleCategoryResponse(result))
+                _projectCategory.value = handleCategoryResponse(result)
             } else {
-                _projectCategory.postValue(ApiResult.Error(null, "no network"))
+                _projectCategory.value = ApiResult.Error(null, "no network")
             }
         } catch (e: Exception) {
-            _projectCategory.postValue(ApiResult.Error(null, e.message.toString()))
+            _projectCategory.value = ApiResult.Error(null, e.message.toString())
         }
     }
 
@@ -70,16 +74,16 @@ class ProjectViewModel @Inject constructor(val app: Application, private val rep
     }
 
     fun getProjectArticles(id: Int) = viewModelScope.launch {
-        _projectArticle.postValue(ApiResult.Loading())
+        _projectArticle.value = ApiResult.Loading()
         try {
             if (hasInternetConnection()) {
                 val result = repo.getProjectArticles(id, pageIndex)
-                _projectArticle.postValue(handleArticleResponse(result))
+                _projectArticle.value = handleArticleResponse(result)
             } else {
-                _projectArticle.postValue(ApiResult.Error(null, "no network"))
+                _projectArticle.value = ApiResult.Error(null, "no network")
             }
         } catch (e: Exception) {
-            _projectArticle.postValue(ApiResult.Error(null, e.message.toString()))
+            _projectArticle.value = ApiResult.Error(null, e.message.toString())
         }
     }
 

@@ -5,6 +5,9 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -16,6 +19,7 @@ import com.androiddevs.wanandroid.vm.NavigationViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_knowagenavi_artcile.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_knowagenavi_artcile.rv
+import kotlinx.coroutines.launch
 
 /**
  * @Author : zhaoxiaowen
@@ -25,7 +29,7 @@ import kotlinx.android.synthetic.main.fragment_wan_knowagenavi_artcile.rv
  * @Description :
  */
 @AndroidEntryPoint
-class KnowledgeSiteFragment
+class KnowledgeArticleListFragment
     : AbsPaginatedFragment(R.layout.fragment_wan_knowagenavi_artcile) {
     companion object {
         const val TAG = "KnowledgeSiteFragment"
@@ -33,10 +37,10 @@ class KnowledgeSiteFragment
 
     val viewModel: NavigationViewModel by viewModels()
 
-    lateinit var rvAdapter: HomeListAdapter
+    private lateinit var rvAdapter: HomeListAdapter
     var cid: Int = 0
 
-    private val args: KnowledgeSiteFragmentArgs by navArgs()
+    private val args: KnowledgeArticleListFragmentArgs by navArgs()
 
 //    private lateinit var viewModel: NavigationViewModel
     override fun loadMore() {
@@ -68,27 +72,31 @@ class KnowledgeSiteFragment
     }
 
     private fun setUpViewModel() {
-        viewModel.knowledgeNaviArticle.observe(viewLifecycleOwner) {
-            when (it) {
-                is ApiResult.Success -> {
-                    hideProgressBar()
-                    it.result?.let { response ->
-                        rvAdapter.submitList(response.data0.articles.toList())
-                        isLastPage = response.data0.curPage == response.data0.pageCount
-                    }
-                }
+        lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.CREATED) {
+                viewModel.knowledgeNaviArticle.collect{
+                    when (it) {
+                        is ApiResult.Success -> {
+                            hideProgressBar()
+                            it.result?.let { response ->
+                                rvAdapter.submitList(response.data0.articles.toList())
+                                isLastPage = response.data0.curPage == response.data0.pageCount
+                            }
+                        }
 
-                is ApiResult.Error -> {
-                    hideProgressBar()
-                    it.message?.let { message ->
-                        Log.e(TAG, "An error occured = $message")
-                        Toast.makeText(activity, "An error occured  = $message", Toast.LENGTH_SHORT)
-                            .show()
-                    }
-                }
+                        is ApiResult.Error -> {
+                            hideProgressBar()
+                            it.message?.let { message ->
+                                Log.e(TAG, "An error occured = $message")
+                                Toast.makeText(activity, "An error occured  = $message", Toast.LENGTH_SHORT)
+                                    .show()
+                            }
+                        }
 
-                is ApiResult.Loading -> {
-                    showProgressBar()
+                        is ApiResult.Loading -> {
+                            showProgressBar()
+                        }
+                    }
                 }
             }
         }

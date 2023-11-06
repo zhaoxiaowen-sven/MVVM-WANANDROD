@@ -11,6 +11,8 @@ import com.androiddevs.wanandroid.models.navi.KnowledgeNavi
 import com.androiddevs.wanandroid.models.navi.NetNavi
 import com.androiddevs.wanandroid.repo.NaviRepo
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import retrofit2.Response
 import javax.inject.Inject
@@ -36,35 +38,35 @@ class NavigationViewModel  @Inject constructor (val app: Application, private va
 //    }
 
     // 分类数据
-    private val _netNavi = MutableLiveData<ApiResult<WanResponse<List<NetNavi>>>>()
-    val netNavi: LiveData<ApiResult<WanResponse<List<NetNavi>>>>
+    private val _netNavi = MutableStateFlow<ApiResult<WanResponse<List<NetNavi>>>>(ApiResult.Loading())
+    val netNavi: StateFlow<ApiResult<WanResponse<List<NetNavi>>>>
         get() = _netNavi
 
     // 文章数据
-    private val _knowledgeNavi = MutableLiveData<ApiResult<WanResponse<List<KnowledgeNavi>>>>()
-    val knowledgeNavi: LiveData<ApiResult<WanResponse<List<KnowledgeNavi>>>>
+    private val _knowledgeNavi = MutableStateFlow<ApiResult<WanResponse<List<KnowledgeNavi>>>>(ApiResult.Loading())
+    val knowledgeNavi: StateFlow<ApiResult<WanResponse<List<KnowledgeNavi>>>>
         get() = _knowledgeNavi
 
 
     // 文章数据
-    private val _knowledgeNaviArticle = MutableLiveData<ApiResult<WanResponse<WanArticlePage>>>()
-    val knowledgeNaviArticle: LiveData<ApiResult<WanResponse<WanArticlePage>>>
+    private val _knowledgeNaviArticle = MutableStateFlow<ApiResult<WanResponse<WanArticlePage>>>(ApiResult.Loading())
+    val knowledgeNaviArticle: StateFlow<ApiResult<WanResponse<WanArticlePage>>>
         get() = _knowledgeNaviArticle
 
     private var wanResponse: WanResponse<WanArticlePage>? = null
     private var pageIndex = 0
 
     fun getNetSiteNavi() = viewModelScope.launch {
-        _netNavi.postValue(ApiResult.Loading())
+        _netNavi.value = ApiResult.Loading()
         try {
             if (hasInternetConnection()) {
                 val result = repo.getNetSiteNavigation()
-                _netNavi.postValue(handleCategoryResponse(result))
+                _netNavi.value = handleCategoryResponse(result)
             } else {
-                _netNavi.postValue(ApiResult.Error(null, "no network"))
+                _netNavi.value = ApiResult.Error(null, "no network")
             }
         } catch (e: Exception) {
-            _netNavi.postValue(ApiResult.Error(null, e.message.toString()))
+            _netNavi.value = ApiResult.Error(null, e.message.toString())
         }
     }
 
@@ -78,39 +80,39 @@ class NavigationViewModel  @Inject constructor (val app: Application, private va
     }
 
     fun getKnowledgeNavi() = viewModelScope.launch {
-        _knowledgeNavi.postValue(ApiResult.Loading())
+        _knowledgeNavi.value = ApiResult.Loading()
         try {
             if (hasInternetConnection()) {
                 val result = repo.getKnowledgeNavigation()
-                _knowledgeNavi.postValue(handleKnowledgeResponse(result))
+                _knowledgeNavi.value = handleKnowledgeResponse(result)
             } else {
-                _knowledgeNavi.postValue(ApiResult.Error(null, "no network"))
+                _knowledgeNavi.value = ApiResult.Error(null, "no network")
             }
         } catch (e: Exception) {
-            _knowledgeNavi.postValue(ApiResult.Error(null, e.message.toString()))
+            _knowledgeNavi.value = ApiResult.Error(null, e.message.toString())
         }
     }
 
     private fun handleKnowledgeResponse(result: Response<WanResponse<List<KnowledgeNavi>>>): ApiResult<WanResponse<List<KnowledgeNavi>>> {
         if (result.isSuccessful) {
             result.body()?.let { response ->
-                return (ApiResult.Success(response))
+                return ApiResult.Success(response)
             }
         }
         return ApiResult.Error(null, result.message())
     }
 
     fun getKnowledgeNaviArticle(cid : Int) = viewModelScope.launch {
-        _knowledgeNaviArticle.postValue(ApiResult.Loading())
+        _knowledgeNaviArticle.value = ApiResult.Loading()
         try {
             if (hasInternetConnection()) {
                 val result = repo.getKnowledgeNaviArticle(pageIndex, cid)
-                _knowledgeNaviArticle.postValue(handleKnowledgeNaviArticle(result))
+                _knowledgeNaviArticle.value = handleKnowledgeNaviArticle(result)
             } else {
-                _knowledgeNaviArticle.postValue(ApiResult.Error(null, "no network"))
+                _knowledgeNaviArticle.value = ApiResult.Error(null, "no network")
             }
         } catch (e: Exception) {
-            _knowledgeNaviArticle.postValue(ApiResult.Error(null, e.message.toString()))
+            _knowledgeNaviArticle.value = ApiResult.Error(null, e.message.toString())
         }
     }
     private fun handleKnowledgeNaviArticle(result: Response<WanResponse<WanArticlePage>>): ApiResult<WanResponse<WanArticlePage>> {

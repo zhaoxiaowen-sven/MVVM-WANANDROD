@@ -4,11 +4,13 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.ProjectVPAdapter
 import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.models.project.ProjectCategory
-import com.androiddevs.wanandroid.repo.ProjectRepo
 import com.androiddevs.wanandroid.vm.ProjectViewModel
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
@@ -16,7 +18,7 @@ import kotlinx.android.synthetic.main.fragment_wan_project.errorView
 import kotlinx.android.synthetic.main.fragment_wan_project.progressBar
 import kotlinx.android.synthetic.main.fragment_wan_project.tabLayout
 import kotlinx.android.synthetic.main.fragment_wan_project.viewPager
-import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 /**
  * @Author : zhaoxiaowen
@@ -37,32 +39,40 @@ class ProjectFragment : Fragment(R.layout.fragment_wan_project) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setUpErrorView()
-        viewModel.projectCategory.observe(viewLifecycleOwner) { result ->
-            when (result) {
-                is ApiResult.Loading -> {
-                    hideErrorView()
-                    showProgressBar()
-                }
+        setUpViewMode()
+        viewModel.getProjectCategory()
+    }
 
-                is ApiResult.Success -> {
-                    hideProgressBar()
-                    hideErrorView()
-                    result.let {
-                        it.result?.data0?.let { list ->
-                            initTabLayout(list)
+    private fun setUpViewMode() {
+        lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.CREATED) {
+                viewModel.projectCategory.collect { result ->
+                    when (result) {
+                        is ApiResult.Loading -> {
+                            hideErrorView()
+                            showProgressBar()
+                        }
+
+                        is ApiResult.Success -> {
+                            hideProgressBar()
+                            hideErrorView()
+                            result.let {
+                                it.result?.data0?.let { list ->
+                                    initTabLayout(list)
+                                }
+                            }
+                        }
+
+                        is ApiResult.Error -> {
+                            hideProgressBar()
+                            showErrorView()
                         }
                     }
                 }
-
-                is ApiResult.Error -> {
-                    hideProgressBar()
-                    showErrorView()
-                }
             }
         }
-
-        viewModel.getProjectCategory()
     }
+
 
     private fun initTabLayout(list: List<ProjectCategory>) {
         for (i in list.indices) {
@@ -71,7 +81,7 @@ class ProjectFragment : Fragment(R.layout.fragment_wan_project) {
         }
         viewPager.adapter = ProjectVPAdapter(this, fragmentCid)
         viewPager.offscreenPageLimit = 5
-        TabLayoutMediator(tabLayout, viewPager, ) { tab, position ->
+        TabLayoutMediator(tabLayout, viewPager) { tab, position ->
             tab.text = fragmentTitle[position]
         }.attach()
     }

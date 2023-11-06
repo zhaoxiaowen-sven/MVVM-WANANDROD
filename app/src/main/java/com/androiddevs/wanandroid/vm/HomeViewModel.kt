@@ -10,6 +10,8 @@ import com.androiddevs.wanandroid.models.article.WanResponse
 import com.androiddevs.wanandroid.repo.HomeRepo
 import dagger.Lazy
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import retrofit2.Response
 import javax.inject.Inject
@@ -33,8 +35,8 @@ class HomeViewModel @Inject constructor(val app: Application, private val homeRe
 //        }
 //    }
 
-    private val _homePageData = MutableLiveData<ApiResult<WanResponse<WanArticlePage>>>()
-    val homePageData: LiveData<ApiResult<WanResponse<WanArticlePage>>>
+    private val _homePageData = MutableStateFlow<ApiResult<WanResponse<WanArticlePage>>>(ApiResult.Loading())
+    val homePageData: StateFlow<ApiResult<WanResponse<WanArticlePage>>>
         get() = _homePageData
 
     private var homePageResponse: WanResponse<WanArticlePage>? = null
@@ -47,16 +49,16 @@ class HomeViewModel @Inject constructor(val app: Application, private val homeRe
 
     fun getHomeArticles() {
         viewModelScope.launch {
-            _homePageData.postValue(ApiResult.Loading())
+            _homePageData.value = ApiResult.Loading()
             try {
                 if (hasInternetConnection()) {
                     val result = homeRepo.getHomeArticles(homePageIndex)
-                    _homePageData.postValue(handleHomeResponse(result))
+                    _homePageData.value = handleHomeResponse(result)
                 } else {
-                    _homePageData.postValue(ApiResult.Error(null, "no network"))
+                    _homePageData.value = ApiResult.Error(null, "no network")
                 }
             } catch (e: Exception) {
-                _homePageData.postValue(ApiResult.Error(null, e.message.toString()))
+                _homePageData.value = ApiResult.Error(null, e.message.toString())
             }
         }
     }

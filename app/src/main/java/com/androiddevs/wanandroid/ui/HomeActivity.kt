@@ -2,6 +2,7 @@ package com.androiddevs.wanandroid.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavController
@@ -11,6 +12,7 @@ import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupWithNavController
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.mvvmnewsapp.ui.NewsActivity
+import com.androiddevs.wanandroid.ui.fragment.home.HomeFragment
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_home.drawerLayout
 import kotlinx.android.synthetic.main.activity_home.leftNav
@@ -34,6 +36,7 @@ class HomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
+        Log.i("zxw", "onViewCreated HomeActivity")
         setUpNav()
     }
 
@@ -63,7 +66,7 @@ class HomeActivity : AppCompatActivity() {
                     hideBottomNav()
                 }
 
-                R.id.knowledgeSiteFragment -> {
+                R.id.knowledgeArticleListFragment -> {
                     toolbar.title = resources.getString(R.string.wan_article_navi_article)
                     hideBottomNav()
                 }

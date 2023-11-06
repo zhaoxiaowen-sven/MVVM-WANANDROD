@@ -45,15 +45,15 @@
             app:popExitAnim="@anim/slide_out_right" />
         <action
             android:id="@+id/action_navigationMainFragment_to_knowledgeSiteFragment"
-            app:destination="@id/knowledgeSiteFragment"
+            app:destination="@id/knowledgeArticleListFragment"
             app:enterAnim="@anim/slide_in_right"
             app:exitAnim="@anim/slide_out_left"
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
     </fragment>
     <fragment
-        android:id="@+id/knowledgeSiteFragment"
-        android:name="com.androiddevs.wanandroid.ui.fragment.navi.KnowledgeSiteFragment">
+        android:id="@+id/knowledgeArticleListFragment"
+        android:name="com.androiddevs.wanandroid.ui.fragment.navi.KnowledgeArticleListFragment">
         <argument
             android:name="knowledgeNavArticle"
             app:argType="com.androiddevs.wanandroid.models.navi.KnowledgeChild" />

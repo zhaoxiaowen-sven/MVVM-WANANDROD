@@ -1,10 +1,14 @@
 package com.androiddevs.wanandroid.ui.fragment.navi
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.AbsListView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -16,6 +20,7 @@ import com.androiddevs.wanandroid.vm.NavigationViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_netnavigation.leftRv
 import kotlinx.android.synthetic.main.fragment_wan_netnavigation.rightRv
+import kotlinx.coroutines.launch
 
 class KnowledgeFragment : Fragment(R.layout.fragment_wan_netnavigation) {
 
@@ -28,27 +33,33 @@ class KnowledgeFragment : Fragment(R.layout.fragment_wan_netnavigation) {
         super.onViewCreated(view, savedInstanceState)
         setUpRecyclerView()
         viewModel = (parentFragment as NavigationMainFragment).viewModel
+        setUpViewModel()
+        viewModel.getKnowledgeNavi()
+    }
 
-        viewModel.knowledgeNavi.observe(viewLifecycleOwner) { result ->
-            when (result) {
-                is ApiResult.Success -> {
-                    result.result?.data0?.apply {
-                        leftAdapter.submitList(this.toList())
-                        rightAdapter.submitList(this.toList())
+    private fun setUpViewModel() {
+        lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.CREATED) {
+                viewModel.knowledgeNavi.collect { result ->
+                    when (result) {
+                        is ApiResult.Success -> {
+                            result.result?.data0?.apply {
+                                leftAdapter.submitList(this.toList())
+                                rightAdapter.submitList(this.toList())
+                            }
+                        }
+
+                        is ApiResult.Error -> {
+                            Toast.makeText(activity, "${result.message}", Toast.LENGTH_SHORT).show()
+                        }
+
+                        is ApiResult.Loading -> {
+
+                        }
                     }
-                }
-
-                is ApiResult.Error -> {
-                    Toast.makeText(activity, "${result.message}", Toast.LENGTH_SHORT).show()
-                }
-
-                is ApiResult.Loading -> {
-
                 }
             }
         }
-
-        viewModel.getKnowledgeNavi()
     }
 
     private fun setUpRecyclerView() {

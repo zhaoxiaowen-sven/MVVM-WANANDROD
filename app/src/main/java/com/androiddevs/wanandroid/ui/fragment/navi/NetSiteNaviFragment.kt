@@ -6,6 +6,9 @@ import android.view.View
 import android.widget.AbsListView.OnScrollListener
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -17,6 +20,9 @@ import com.androiddevs.wanandroid.vm.NavigationViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_netnavigation.leftRv
 import kotlinx.android.synthetic.main.fragment_wan_netnavigation.rightRv
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
 class NetSiteNaviFragment : Fragment(R.layout.fragment_wan_netnavigation) {
 
     private lateinit var leftAdapter: NavigationLeftRvAdapter
@@ -33,24 +39,27 @@ class NetSiteNaviFragment : Fragment(R.layout.fragment_wan_netnavigation) {
 
     private fun setUpViewModel() {
         viewModel = (parentFragment as NavigationMainFragment).viewModel
+        lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.CREATED) {
+                viewModel.netNavi.collect { result->
+                    when (result) {
+                        is ApiResult.Success -> {
+                            result.result?.data0?.apply {
+                                // 左边的导航取每个集合第一个数据
+                                leftAdapter.submitList(this.toList())
+                                // 右边的导航取每个集合第一个数据
+                                rightAdapter.submitList(this.toList())
+                            }
+                        }
 
-        viewModel.netNavi.observe(viewLifecycleOwner) { result ->
-            when (result) {
-                is ApiResult.Success -> {
-                    result.result?.data0?.apply {
-                        // 左边的导航取每个集合第一个数据
-                        leftAdapter.submitList(this.toList())
-                        // 右边的导航取每个集合第一个数据
-                        rightAdapter.submitList(this.toList())
+                        is ApiResult.Error -> {
+                            Toast.makeText(activity, "${result.message}", Toast.LENGTH_SHORT).show()
+                        }
+
+                        is ApiResult.Loading -> {
+
+                        }
                     }
-                }
-
-                is ApiResult.Error -> {
-                    Toast.makeText(activity, "${result.message}", Toast.LENGTH_SHORT).show()
-                }
-
-                is ApiResult.Loading -> {
-
                 }
             }
         }
