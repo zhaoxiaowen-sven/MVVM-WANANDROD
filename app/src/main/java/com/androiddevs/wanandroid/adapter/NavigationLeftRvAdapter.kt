@@ -1,6 +1,7 @@
 package com.androiddevs.wanandroid.adapter
 
 import android.annotation.SuppressLint
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -43,12 +44,12 @@ class NavigationLeftRvAdapter :
         val item = getItem(position)
         holder.itemView.apply {
             //初始化
-            if (position == 0) {
-                if (oldChosenPos == -1) {
-                    oldChosenPos = 0
-                    item.chosenState = true
-                }
-            }
+//            if (position == 0) {
+//                if (oldChosenPos == -1) {
+//                    oldChosenPos = 0
+//                    item.chosenState = true
+//                }
+//            }
             tx_sys.text = item.name
             if (item.chosenState) {
                 tx_sys.background = resources.getDrawable(R.drawable.shape_10dp_grey, null)
@@ -63,8 +64,25 @@ class NavigationLeftRvAdapter :
         }
     }
 
+    override fun submitList(list: List<NetNavi>?) {
+        if (oldChosenPos == -1) {
+            list?.forEach {
+                it.chosenState = false
+            }
+            list?.get(0)?.apply {
+                chosenState = true
+                oldChosenPos = 0
+                onItemClickListener?.let {
+                    it(this, 0)
+                }
+            }
+        }
+        super.submitList(list)
+    }
+
     fun setChosen(position: Int) {
-        if (position >=0 && oldChosenPos != position) {
+//        Log.i("zxw", "position = $position && oldChosenPos = $oldChosenPos")
+        if (position >= 0 && oldChosenPos >= 0 && oldChosenPos != position) {
             currentList[oldChosenPos].chosenState = false
             currentList[position].chosenState = true
             val diff = position - oldChosenPos

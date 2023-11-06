@@ -1,6 +1,7 @@
 package com.androiddevs.wanandroid.ui.fragment.base
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.AbsListView
 import android.widget.ProgressBar
@@ -61,6 +62,12 @@ abstract class AbsPaginatedFragment(contentLayoutId: Int) : Fragment(contentLayo
                     && isTotalMoreThanVisible
                     && isScrolling
 
+//            Log.i("zxw", "totalItemCount = $totalItemCount, pageItemMax = $pageItemMax ")
+//            Log.i(
+//                "zxw",
+//                "shouldPaginate = $shouldPaginate,isNotLoadingAndNotAtLastPage = $isNotLoadingAndNotAtLastPage, "
+//                        + "isAtLastItem = $isAtLastItem" + "isNotAtBeginning = $isNotAtBeginning" + "isTotalMoreThanVisible = $isTotalMoreThanVisible" + "isScrolling = $isScrolling"
+//            )
             if (shouldPaginate) {
                 loadMore()
                 isScrolling = false

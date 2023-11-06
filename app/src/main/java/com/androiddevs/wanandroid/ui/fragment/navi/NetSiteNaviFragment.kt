@@ -63,6 +63,7 @@ class NetSiteNaviFragment : Fragment(R.layout.fragment_wan_netnavigation) {
                 rightLayoutManager.scrollToPositionWithOffset(i, 0)
             }
         }
+//        Log.i("zxw", "leftAdapter = $leftAdapter")
         leftRv.apply {
             adapter = leftAdapter
             layoutManager = LinearLayoutManager(activity)
@@ -86,6 +87,7 @@ class NetSiteNaviFragment : Fragment(R.layout.fragment_wan_netnavigation) {
                     super.onScrollStateChanged(recyclerView, newState)
                     if (newState == OnScrollListener.SCROLL_STATE_IDLE) {
                         rightLayoutManager.findFirstVisibleItemPosition().apply {
+//                            Log.i("zxw", "leftAdapter = addOnScrollListener ")
                             leftRv.smoothScrollToPosition(this)
                             leftAdapter.setChosen(this)
                         }

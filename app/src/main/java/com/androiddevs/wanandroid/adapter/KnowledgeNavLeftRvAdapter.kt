@@ -14,6 +14,10 @@ import kotlin.math.abs
 
 class KnowledgeNavLeftRvAdapter :
     ListAdapter<KnowledgeNavi, KnowledgeNavLeftRvAdapter.ViewHolder>(DifferCallBack()) {
+    companion object {
+        const val TAG = "KnowRvAdapter"
+    }
+
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 
     private var oldChosenPos: Int = -1
@@ -42,13 +46,6 @@ class KnowledgeNavLeftRvAdapter :
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = getItem(position)
         holder.itemView.apply {
-            //初始化
-            if (position == 0) {
-                if (oldChosenPos == -1) {
-                    oldChosenPos = 0
-                    item.chosenState = true
-                }
-            }
             tx_sys.text = item.name
             if (item.chosenState) {
                 tx_sys.background = resources.getDrawable(R.drawable.shape_10dp_grey, null)
@@ -63,8 +60,24 @@ class KnowledgeNavLeftRvAdapter :
         }
     }
 
+    override fun submitList(list: List<KnowledgeNavi>?) {
+        if (oldChosenPos == -1) {
+            list?.forEach {
+                it.chosenState = false
+            }
+            list?.get(0)?.apply {
+                chosenState = true
+                oldChosenPos = 0
+                onItemClickListener?.let {
+                    it(this, 0)
+                }
+            }
+        }
+        super.submitList(list)
+    }
+
     fun setChosen(position: Int) {
-        if (position >= 0 && oldChosenPos != position) {
+        if (position >= 0 && oldChosenPos >= 0 && oldChosenPos != position) {
             currentList[oldChosenPos].chosenState = false
             currentList[position].chosenState = true
             val diff = position - oldChosenPos
