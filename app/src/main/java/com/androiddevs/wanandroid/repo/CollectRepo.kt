@@ -10,5 +10,5 @@ import com.androiddevs.wanandroid.api.CollectApi
  * @Description :
  */
 class CollectRepo(private val api: CollectApi) {
-    suspend fun getHomeArticles(page: Int) = api.getCollectArticles(page)
+    suspend fun getCollectArticles(page: Int) = api.getCollectArticles(page)
 }

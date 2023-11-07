@@ -21,6 +21,10 @@
         <argument
             android:name="wanArticle"
             app:argType="com.androiddevs.wanandroid.models.article.Article" />
+        <argument
+            android:name="link"
+            app:argType="string"
+            android:defaultValue='' />
     </fragment>
     <fragment
         android:id="@+id/projectFragment"
@@ -60,5 +64,16 @@
         <action
             android:id="@+id/action_knowledgeSiteFragment_to_articleDetailFragment"
             app:destination="@id/articleDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/collectFragment"
+        android:name="com.androiddevs.wanandroid.ui.fragment.collect.CollectFragment">
+        <action
+            android:id="@+id/action_collectFragment_to_articleDetailFragment"
+            app:destination="@id/articleDetailFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
 </navigation>

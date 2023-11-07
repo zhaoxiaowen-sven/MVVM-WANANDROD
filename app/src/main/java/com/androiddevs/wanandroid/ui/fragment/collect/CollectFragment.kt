@@ -14,7 +14,7 @@ import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.HomeListAdapter
 import com.androiddevs.wanandroid.api.ApiResult
 import com.androiddevs.wanandroid.ui.fragment.base.AbsPaginatedFragment
-import com.androiddevs.wanandroid.vm.HomeViewModel
+import com.androiddevs.wanandroid.vm.CollectViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wan_home.paginationProgressBar
 import kotlinx.android.synthetic.main.fragment_wan_home.rvHome
@@ -35,7 +35,7 @@ class CollectFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
         const val TAG = "HomeFragment"
     }
 
-    private val viewModel: HomeViewModel by viewModels()
+    private val viewModel: CollectViewModel by viewModels()
 
     private lateinit var rvAdapter: HomeListAdapter
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -44,9 +44,13 @@ class CollectFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
         setUpRecyclerView()
         rvAdapter.setOnItemClickListener {
             val bundle = Bundle().apply {
-                putSerializable("wanArticle", it)
+//                putSerializable("wanArticle", it)
+                putSerializable("link", it.link)
             }
-            findNavController().navigate(R.id.action_homeFragment_to_articleDetailFragment, bundle)
+            findNavController().navigate(
+                R.id.action_collectFragment_to_articleDetailFragment,
+                bundle
+            )
         }
         setUpViewModel()
         viewModel.getHomeArticles()
@@ -56,7 +60,7 @@ class CollectFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
         lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
 //                Log.i(TAG, "repeat ")
-                viewModel.homePageData.collect {
+                viewModel.collectData.collect {
 //                Log.i(TAG, "collect ")
                     when (it) {
                         is ApiResult.Success -> {
@@ -73,7 +77,7 @@ class CollectFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
                                 Log.e(TAG, "An error occured = $message")
                                 Toast.makeText(
                                     activity,
-                                    "An error occured  = $message",
+                                    it.message,
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }

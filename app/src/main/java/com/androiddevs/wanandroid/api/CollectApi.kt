@@ -8,6 +8,6 @@ import retrofit2.http.Path
 
 interface CollectApi {
 
-    @GET("article/list/{page}/json")
+    @GET("lg/collect/list/{page}/json")
     suspend fun getCollectArticles(@Path("page") page : Int) : Response<WanResponse<WanArticlePage>>
 }

@@ -1,5 +1,6 @@
 package com.androiddevs.wanandroid.di
 
+import com.androiddevs.wanandroid.api.CollectApi
 import com.androiddevs.wanandroid.api.HomeApi
 import com.androiddevs.wanandroid.api.LoginApi
 import com.androiddevs.wanandroid.api.NaviApi
@@ -63,5 +64,12 @@ object WanApiModule {
     @Singleton
     fun provideLoginApi() : LoginApi{
         return WanApiFactory.create(LoginApi::class.java)
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideCollectApi() : CollectApi{
+        return WanApiFactory.create(CollectApi::class.java)
     }
 }

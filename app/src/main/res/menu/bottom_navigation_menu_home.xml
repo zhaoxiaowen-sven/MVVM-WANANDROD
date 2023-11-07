@@ -8,10 +8,15 @@
 
     <item
         android:id="@+id/projectFragment"
-        android:icon="@drawable/ic_favorite"
+        android:icon="@drawable/baseline_apps_24"
         android:title="@string/wan_project_title" />
     <item
         android:id="@+id/navigationMainFragment"
         android:icon="@drawable/baseline_navigation_24"
         android:title="@string/wan_article_navi" />
+
+    <item
+        android:id="@+id/collectFragment"
+        android:icon="@drawable/ic_favorite"
+        android:title="@string/wan_article_collect" />
 </menu>

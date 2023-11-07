@@ -13,7 +13,6 @@ import retrofit2.http.Query
  * @Description :
  */
 class ProjectRepo(private val api: ProjectApi) {
-
     @GET("project/tree/json")
     suspend fun getProjectCategory() = api.getProjectCategory()
 

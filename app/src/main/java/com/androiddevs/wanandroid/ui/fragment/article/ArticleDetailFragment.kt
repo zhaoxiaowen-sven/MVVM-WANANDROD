@@ -6,6 +6,7 @@ import android.webkit.WebViewClient
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
 import com.androiddevs.mvvmnewsapp.R
+import com.androiddevs.mvvmnewsapp.ui.fragments.ArticleFragmentArgs
 import kotlinx.android.synthetic.main.fragment_article.fab
 import kotlinx.android.synthetic.main.fragment_article.webView
 
@@ -18,15 +19,21 @@ import kotlinx.android.synthetic.main.fragment_article.webView
  */
 class ArticleDetailFragment : Fragment(R.layout.fragment_home_article) {
 
-    private val args: ArticleDetailFragmentArgs by navArgs()
+//    private val args: ArticleDetailFragmentArgs by navArgs()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val article = args.wanArticle
+        var link = arguments?.getString("link")?:""
+        if (link.isEmpty()) {
+            val args : ArticleDetailFragmentArgs by navArgs()
+            link = args.wanArticle.link ?:""
 
+        }
         webView.apply {
-            webViewClient = WebViewClient()
-            loadUrl(article.link)
+            if (link.isNotEmpty()) {
+                webViewClient = WebViewClient()
+                loadUrl(link)
+            }
         }
 
         fab.setOnClickListener {

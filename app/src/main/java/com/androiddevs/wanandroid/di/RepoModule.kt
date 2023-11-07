@@ -1,9 +1,11 @@
 package com.androiddevs.wanandroid.di
 
+import com.androiddevs.wanandroid.api.CollectApi
 import com.androiddevs.wanandroid.api.HomeApi
 import com.androiddevs.wanandroid.api.LoginApi
 import com.androiddevs.wanandroid.api.NaviApi
 import com.androiddevs.wanandroid.api.ProjectApi
+import com.androiddevs.wanandroid.repo.CollectRepo
 import com.androiddevs.wanandroid.repo.HomeRepo
 import com.androiddevs.wanandroid.repo.LoginRepo
 import com.androiddevs.wanandroid.repo.NaviRepo
@@ -42,10 +44,16 @@ object RepoModule {
     fun provideProjectRepo(api: ProjectApi): ProjectRepo {
         return ProjectRepo(api)
     }
-    
+
     @Provides
     @ViewModelScoped
     fun provideLoginRepo(api: LoginApi): LoginRepo {
         return LoginRepo(api)
+    }
+
+    @Provides
+    @ViewModelScoped
+    fun provideCollectRepo(api: CollectApi): CollectRepo {
+        return CollectRepo(api)
     }
 }

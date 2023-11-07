@@ -61,14 +61,19 @@ class HomeActivity : AppCompatActivity() {
                     toolbar.title = resources.getString(R.string.wan_article_navi)
                 }
 
+                R.id.collectFragment -> {
+                    showBottomNav()
+                    toolbar.title = resources.getString(R.string.wan_article_collect)
+                }
+
                 R.id.articleDetailFragment -> {
-                    toolbar.title = resources.getString(R.string.wan_article_title)
                     hideBottomNav()
+                    toolbar.title = resources.getString(R.string.wan_article_title)
                 }
 
                 R.id.knowledgeArticleListFragment -> {
-                    toolbar.title = resources.getString(R.string.wan_article_navi_article)
                     hideBottomNav()
+                    toolbar.title = resources.getString(R.string.wan_article_navi_article)
                 }
 
                 else -> hideBottomNav()

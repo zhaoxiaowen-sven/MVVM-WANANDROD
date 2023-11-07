@@ -1,13 +1,9 @@
 package com.androiddevs.wanandroid.repo
 
-import android.util.Log
 import com.androiddevs.wanandroid.api.HomeApi
 import com.androiddevs.wanandroid.models.article.WanResponse
 import com.androiddevs.wanandroid.models.home.Banner
-import dagger.Provides
 import retrofit2.Response
-import retrofit2.http.Path
-import javax.inject.Inject
 
 /**
  * @Author : zhaoxiaowen
