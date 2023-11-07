@@ -17,7 +17,7 @@ import javax.inject.Inject
  * @Description :
  */
 class HomeRepo constructor(private val api: HomeApi) {
-    suspend fun getHomeArticles(@Path("page") page: Int) = api.getHomeArticles(page)
+    suspend fun getHomeArticles(page: Int) = api.getHomeArticles(page)
 
     suspend fun getBanner(): Response<WanResponse<List<Banner>>> = api.getBanner()
 }

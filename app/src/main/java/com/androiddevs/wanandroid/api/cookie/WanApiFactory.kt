@@ -1,10 +1,9 @@
-package com.androiddevs.wanandroid.api
+package com.androiddevs.wanandroid.api.cookie
 
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import java.util.concurrent.TimeUnit
 
 /**
  * @Author : zhaoxiaowen
@@ -15,10 +14,17 @@ import java.util.concurrent.TimeUnit
  */
 object WanApiFactory {
 
+    init {
+
+//        val cookieJar: ClearableCookieJar =
+//            PersistentCookieJar(SetCookieCache(), SharedPrefsCookiePersistor(context))
+    }
+
     private const val WAN_URL = "https://www.wanandroid.com"
     private val loggingInterceptor = HttpLoggingInterceptor()
     private val okHttpClient = OkHttpClient.Builder()
         .addInterceptor(loggingInterceptor)
+        .cookieJar(CookieJarImpl())
 //        .callTimeout(10 * 1000L, TimeUnit.MILLISECONDS)
 //        .readTimeout(10 * 1000L, TimeUnit.MILLISECONDS)
         .build()

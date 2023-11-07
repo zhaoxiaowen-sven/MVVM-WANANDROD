@@ -81,10 +81,13 @@ class HomeActivity : AppCompatActivity() {
 
         toolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
-                R.id.menu_homeFragment -> {
+                R.id.menu_mvvm -> {
                     startActivity(Intent(this@HomeActivity, NewsActivity::class.java))
                 }
-
+                R.id.menu_login -> {
+                    // 返回刷新逻辑
+                    startActivity(Intent(this@HomeActivity, LoginActivity::class.java))
+                }
                 else -> {
 
                 }

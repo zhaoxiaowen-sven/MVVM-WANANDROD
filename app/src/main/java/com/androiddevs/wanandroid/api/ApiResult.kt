@@ -9,7 +9,10 @@ package com.androiddevs.wanandroid.api
  */
 sealed class ApiResult<out T>(val result: T? = null, val message: String?= null) {
 
-    class Success<T>(result: T?) : ApiResult<T>(result)
+    companion object {
+        const val INIT = "init"
+    }
+    class Success<T>(result: T?, message: String? = null) : ApiResult<T>(result, message)
 
     class Error<T>(result: T? = null, message: String) : ApiResult<T>(result, message)
 

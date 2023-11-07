@@ -1,17 +1,13 @@
 package com.androiddevs.wanandroid.di
 
 import com.androiddevs.wanandroid.api.HomeApi
+import com.androiddevs.wanandroid.api.LoginApi
 import com.androiddevs.wanandroid.api.NaviApi
 import com.androiddevs.wanandroid.api.ProjectApi
-import com.androiddevs.wanandroid.api.WanApiFactory
-import com.androiddevs.wanandroid.repo.HomeRepo
-import com.androiddevs.wanandroid.repo.NaviRepo
-import com.androiddevs.wanandroid.repo.ProjectRepo
+import com.androiddevs.wanandroid.api.cookie.WanApiFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.components.ViewModelComponent
-import dagger.hilt.android.scopes.ViewModelScoped
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
@@ -62,4 +58,10 @@ object WanApiModule {
 //    fun provideProjectRepo(api: ProjectApi) : ProjectRepo {
 //        return ProjectRepo(api)
 //    }
+
+    @Provides
+    @Singleton
+    fun provideLoginApi() : LoginApi{
+        return WanApiFactory.create(LoginApi::class.java)
+    }
 }

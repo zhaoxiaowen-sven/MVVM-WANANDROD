@@ -6,4 +6,5 @@
     <string name="wan_article_title">文章</string>
     <string name="wan_article_navi">导航</string>
     <string name="wan_article_navi_article">知识库</string>
+    <string name="wan_article_login">登录</string>
 </resources>

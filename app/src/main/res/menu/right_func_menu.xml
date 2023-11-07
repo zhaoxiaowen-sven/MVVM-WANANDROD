@@ -2,7 +2,13 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:id="@+id/menu_homeFragment"
+        android:id="@+id/menu_login"
+        android:icon="@drawable/ic_breaking_news"
+        android:textSize="12sp"
+        android:title="@string/wan_article_login" />
+
+    <item
+        android:id="@+id/menu_mvvm"
         android:icon="@drawable/ic_breaking_news"
         android:textSize="12sp"
         android:title="newsMvvM" />

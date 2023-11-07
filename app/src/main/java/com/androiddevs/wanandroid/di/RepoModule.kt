@@ -1,10 +1,11 @@
 package com.androiddevs.wanandroid.di
 
 import com.androiddevs.wanandroid.api.HomeApi
+import com.androiddevs.wanandroid.api.LoginApi
 import com.androiddevs.wanandroid.api.NaviApi
 import com.androiddevs.wanandroid.api.ProjectApi
-import com.androiddevs.wanandroid.api.WanApiFactory
 import com.androiddevs.wanandroid.repo.HomeRepo
+import com.androiddevs.wanandroid.repo.LoginRepo
 import com.androiddevs.wanandroid.repo.NaviRepo
 import com.androiddevs.wanandroid.repo.ProjectRepo
 import dagger.Module
@@ -26,19 +27,25 @@ object RepoModule {
 
     @Provides
     @ViewModelScoped
-    fun provideHomeRepo(api: HomeApi) : HomeRepo {
+    fun provideHomeRepo(api: HomeApi): HomeRepo {
         return HomeRepo(api)
     }
 
     @Provides
     @ViewModelScoped
-    fun provideNaviRepo(api: NaviApi) : NaviRepo {
+    fun provideNaviRepo(api: NaviApi): NaviRepo {
         return NaviRepo(api)
     }
 
     @Provides
     @ViewModelScoped
-    fun provideProjectRepo(api: ProjectApi) : ProjectRepo {
+    fun provideProjectRepo(api: ProjectApi): ProjectRepo {
         return ProjectRepo(api)
+    }
+    
+    @Provides
+    @ViewModelScoped
+    fun provideLoginRepo(api: LoginApi): LoginRepo {
+        return LoginRepo(api)
     }
 }

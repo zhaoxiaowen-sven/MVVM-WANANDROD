@@ -9,4 +9,8 @@ package com.androiddevs.wanandroid.util
  */
 object Constants {
     const val WAN_URL = "https://www.wanandroid.com"
+
+    //kv
+    const val USER_NAME: String = "user_name"
+    const val USER_COOKIE: String = "user_cookie"
 }

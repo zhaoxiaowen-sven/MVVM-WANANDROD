@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/style_common_top_layout"
+    tools:showIn="@layout/activity_login">
+
+    <ImageView
+        android:id="@+id/img_back"
+        style="@style/style_common_top_layout_icon"
+        android:src="@drawable/icon_back" />
+
+    <TextView
+        style="@style/style_common_top_layout_title"
+        android:layout_toEndOf="@id/img_back"
+        android:text="登录" />
+
+</RelativeLayout>
