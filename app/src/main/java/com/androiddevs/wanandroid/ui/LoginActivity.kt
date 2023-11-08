@@ -11,6 +11,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.api.ApiResult
+import com.androiddevs.wanandroid.util.Constants
+import com.androiddevs.wanandroid.util.KV
 import com.androiddevs.wanandroid.vm.LoginViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_login.login_main
@@ -45,6 +47,18 @@ class LoginActivity : AppCompatActivity() {
             }
         }
 
+        if (Constants.isLogin()) {
+            val loginName = KV.getString(Constants.USER_NAME)
+            hideProgressBar()
+            tv_login_success?.visibility = View.VISIBLE
+            tv_login_success.text = "已登录$loginName"
+            login_main.visibility = View.INVISIBLE
+        } else {
+            setUpViewModel()
+        }
+    }
+
+    private fun setUpViewModel() {
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.loginData.collect {
@@ -60,8 +74,10 @@ class LoginActivity : AppCompatActivity() {
                             } else {
                                 Log.i("zxw", "login = ${it.result?.data0}")
                                 hideProgressBar()
+                                val username = it.result?.data0?.nickname
+                                KV.put(Constants.USER_NAME, username)
                                 tv_login_success?.visibility = View.VISIBLE
-                                tv_login_success.text = "已登录${it.result?.data0?.nickname}"
+                                tv_login_success.text = "已登录$username"
                                 login_main.visibility = View.INVISIBLE
                                 Toast.makeText(this@LoginActivity, "登录成功", Toast.LENGTH_SHORT)
                                     .show()
@@ -78,6 +94,7 @@ class LoginActivity : AppCompatActivity() {
             }
         }
     }
+
 
     private fun hideProgressBar() {
         progressBar?.visibility = View.INVISIBLE
