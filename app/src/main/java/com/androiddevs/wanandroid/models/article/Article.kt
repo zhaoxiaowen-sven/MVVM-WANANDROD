@@ -10,7 +10,7 @@ data class Article(
     val canEdit: Boolean,
     val chapterId: Int,
     val chapterName: String?,
-    val collect: Boolean,
+    var collect: Boolean,
     val courseId: Int,
     val desc: String,
     val descMd: String,
@@ -37,7 +37,8 @@ data class Article(
     val type: Int,
     val userId: Int,
     val visible: Int,
-    val zan: Int
+    val zan: Int,
+    var listPos : Int = 0,
 ) : Serializable
 
 data class Tag(

@@ -1,5 +1,6 @@
 package com.androiddevs.wanandroid.adapter
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +13,7 @@ import kotlinx.android.synthetic.main.item_home_article_preview.view.name
 import kotlinx.android.synthetic.main.item_home_article_preview.view.time
 import kotlinx.android.synthetic.main.item_home_article_preview.view.title
 import kotlinx.android.synthetic.main.item_home_article_preview.view.type
+import kotlinx.android.synthetic.main.item_home_article_preview.view.img_collect
 
 /**
  * @Author : zhaoxiaowen
@@ -50,20 +52,42 @@ class HomeListAdapter : ListAdapter<Article, HomeListAdapter.ViewHolder>(DifferC
             name.text = articleData.author.ifEmpty {
                 articleData.shareUser
             }
+            if (articleData.collect) {
+                img_collect.setImageResource(R.drawable.icon_collect_2)
+            } else {
+                img_collect.setImageResource(R.drawable.icon_collect_1)
+            }
+
 
 //            img_collect =
             // FIXME: 填充数据
-            setOnClickListener {
+            setOnClickListener { view->
+                Log.i("zxw", "item clicked")
                 onItemClickListener?.let {
-                    it(articleData)
+                    when(view.id) {
+                        img_collect.id ->{
+                            it(articleData, true, position)
+                        }
+                        else -> {
+                            it(articleData, false, position)
+                        }
+                    }
+                }
+            }
+
+            img_collect.setOnClickListener {
+                Log.i("zxw", "img_collect clicked 11")
+                onItemClickListener?.let {
+                    Log.i("zxw", "img_collect clicked 222")
+                    it(articleData, true, position)
                 }
             }
         }
     }
 
-    private var onItemClickListener: ((Article) -> Unit)? = null
+    private var onItemClickListener: ((Article, Boolean, Int) -> Unit)? = null
 
-    fun setOnItemClickListener(listener: (Article) -> Unit) {
+    fun setOnItemClickListener(listener: (Article,Boolean, Int) -> Unit, ) {
         onItemClickListener = listener
     }
 }

@@ -58,9 +58,9 @@ class KnowledgeArticleListFragment
 //        viewModel = (parentFragment as NavigationMainFragment).viewModel
         val knowledgeNavArticle = args.knowledgeNavArticle
         cid = knowledgeNavArticle.id
-        rvAdapter.setOnItemClickListener {
+        rvAdapter.setOnItemClickListener { article, _,_ ->
             val bundle = Bundle().apply {
-                putSerializable("wanArticle", it)
+                putSerializable("wanArticle", article)
             }
             findNavController().navigate(
                 R.id.action_knowledgeSiteFragment_to_articleDetailFragment,

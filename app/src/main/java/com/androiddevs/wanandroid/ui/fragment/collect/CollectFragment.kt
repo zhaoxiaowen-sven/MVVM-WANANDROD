@@ -42,10 +42,10 @@ class CollectFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
         super.onViewCreated(view, savedInstanceState)
         Log.i(TAG, "onViewCreated")
         setUpRecyclerView()
-        rvAdapter.setOnItemClickListener {
+        rvAdapter.setOnItemClickListener { articleData,_,_ ->
             val bundle = Bundle().apply {
 //                putSerializable("wanArticle", it)
-                putSerializable("link", it.link)
+                putSerializable("link", articleData.link)
             }
             findNavController().navigate(
                 R.id.action_collectFragment_to_articleDetailFragment,

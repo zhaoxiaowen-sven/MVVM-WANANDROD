@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.androiddevs.mvvmnewsapp.R
 import com.androiddevs.wanandroid.adapter.HomeListAdapter
 import com.androiddevs.wanandroid.api.ApiResult
+import com.androiddevs.wanandroid.models.article.Article
 import com.androiddevs.wanandroid.ui.fragment.base.AbsPaginatedFragment
 import com.androiddevs.wanandroid.vm.HomeViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -42,45 +43,90 @@ class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
         super.onViewCreated(view, savedInstanceState)
         Log.i(TAG, "onViewCreated")
         setUpRecyclerView()
-        rvAdapter.setOnItemClickListener {
-            val bundle = Bundle().apply {
-                putSerializable("wanArticle", it)
-            }
-            findNavController().navigate(R.id.action_homeFragment_to_articleDetailFragment, bundle)
-        }
+
         setUpViewModel()
         viewModel.getHomeArticles()
     }
+
+    private fun processCollect(article: Article, position: Int) {
+        article.listPos = position
+        if (article.collect) {
+            viewModel.unCollect(article)
+        } else {
+            viewModel.collect(article)
+        }
+    }
+
 
     private fun setUpViewModel() {
         lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
 //                Log.i(TAG, "repeat ")
-                viewModel.homePageData.collect {
-//                Log.i(TAG, "collect ")
-                    when (it) {
-                        is ApiResult.Success -> {
-                            hideProgressBar()
-                            it.result?.let { response ->
-                                rvAdapter.submitList(response.data0.articles.toList())
-                                isLastPage = response.data0.curPage == response.data0.pageCount
+                launch {
+                    viewModel.homePageData.collect {
+                        when (it) {
+                            is ApiResult.Success -> {
+                                hideProgressBar()
+                                it.result?.let { response ->
+                                    rvAdapter.submitList(response.data0.articles.toList())
+                                    isLastPage = response.data0.curPage == response.data0.pageCount
+                                }
+                            }
+
+                            is ApiResult.Error -> {
+                                hideProgressBar()
+                                it.message?.let { message ->
+                                    Log.e(TAG, "An error occured = $message")
+                                    Toast.makeText(
+                                        activity,
+                                        "An error occured  = $message",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
+
+                            is ApiResult.Loading -> {
+                                showProgressBar()
                             }
                         }
+                    }
+                }
+                launch {
+                    viewModel.collectData.collect {
+                        when (it) {
+                            is ApiResult.Success -> {
+                                if (it.message != ApiResult.INIT) {
+                                    hideProgressBar()
+                                    Toast.makeText(
+                                        activity,
+                                        "操作成功！",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
 
-                        is ApiResult.Error -> {
-                            hideProgressBar()
-                            it.message?.let { message ->
-                                Log.e(TAG, "An error occured = $message")
-                                Toast.makeText(
-                                    activity,
-                                    "An error occured  = $message",
-                                    Toast.LENGTH_SHORT
-                                ).show()
+                                    it.result?.run {
+                                        data0.collect = !data0.collect
+                                        rvAdapter.notifyItemChanged(data0.listPos)
+                                    }
+                                } else {
+                                    Log.d("zxw", "init")
+                                }
+
                             }
-                        }
 
-                        is ApiResult.Loading -> {
-                            showProgressBar()
+                            is ApiResult.Error -> {
+                                hideProgressBar()
+                                it.message?.let { message ->
+                                    Toast.makeText(
+                                        activity,
+                                        " $message",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
+
+                            is ApiResult.Loading -> {
+                                showProgressBar()
+                            }
                         }
                     }
                 }
@@ -97,7 +143,21 @@ class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
     }
 
     private fun setUpRecyclerView() {
-        rvAdapter = HomeListAdapter()
+        rvAdapter = HomeListAdapter().apply {
+            setOnItemClickListener { article, collect, position ->
+                if (collect) {
+                    processCollect(article, position)
+                } else {
+                    val bundle = Bundle().apply {
+                        putSerializable("wanArticle", article)
+                    }
+                    findNavController().navigate(
+                        R.id.action_homeFragment_to_articleDetailFragment,
+                        bundle
+                    )
+                }
+            }
+        }
 //        Log.i("zxw", "rvAdapter = $rvAdapter")
         rvHome.apply {
             adapter = rvAdapter

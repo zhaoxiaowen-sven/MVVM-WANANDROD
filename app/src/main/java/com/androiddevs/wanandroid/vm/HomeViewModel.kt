@@ -1,17 +1,20 @@
 package com.androiddevs.wanandroid.vm
 
 import android.app.Application
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
+import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.androiddevs.wanandroid.api.ApiResult
+import com.androiddevs.wanandroid.models.article.Article
 import com.androiddevs.wanandroid.models.article.WanArticlePage
 import com.androiddevs.wanandroid.models.article.WanResponse
+import com.androiddevs.wanandroid.repo.CollectArticleRepo
 import com.androiddevs.wanandroid.repo.HomeRepo
-import dagger.Lazy
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import retrofit2.Response
 import javax.inject.Inject
@@ -24,7 +27,11 @@ import javax.inject.Inject
  * @Description :
  */
 @HiltViewModel
-class HomeViewModel @Inject constructor(val app: Application, private val homeRepo: HomeRepo) :
+class HomeViewModel @Inject constructor(
+    val app: Application,
+    private val homeRepo: HomeRepo,
+    private val collectArticleRepo: CollectArticleRepo
+) :
     BaseViewModel(app) {
 
 //    class HomeViewModelFactory(val app: Application, private val homeRepo: HomeRepo) :
@@ -35,13 +42,19 @@ class HomeViewModel @Inject constructor(val app: Application, private val homeRe
 //        }
 //    }
 
-    private val _homePageData = MutableStateFlow<ApiResult<WanResponse<WanArticlePage>>>(ApiResult.Loading())
+    private val _homePageData =
+        MutableStateFlow<ApiResult<WanResponse<WanArticlePage>>>(ApiResult.Loading())
     val homePageData: StateFlow<ApiResult<WanResponse<WanArticlePage>>>
         get() = _homePageData
 
     private var homePageResponse: WanResponse<WanArticlePage>? = null
 
     private var homePageIndex = 0
+
+    private val _collectData = MutableSharedFlow<ApiResult<WanResponse<Article>>>()
+    // user sharedflow to deal userclick response
+    val collectData: SharedFlow<ApiResult<WanResponse<Article>>>
+        get() = _collectData.asSharedFlow()
 
     fun getHomeArticles() {
         viewModelScope.launch {
@@ -75,4 +88,53 @@ class HomeViewModel @Inject constructor(val app: Application, private val homeRe
         }
         return ApiResult.Error(null, result.message())
     }
+
+    fun collect(article : Article) = viewModelScope.launch {
+        Log.i("zxw", "collect111")
+        _collectData.emit(ApiResult.Loading())
+        try {
+            if (hasInternetConnection()) {
+                val result = collectArticleRepo.collect(article.id)
+                Log.i("zxw", "collect222")
+                _collectData.emit(handleCollectResponse(article, result))
+            } else {
+                _collectData.emit( ApiResult.Error(null, "no network"))
+            }
+        } catch (e: Exception) {
+            _collectData.emit(ApiResult.Error(null, e.message.toString()))
+        }
+    }
+
+    fun unCollect(article : Article) = viewModelScope.launch {
+        Log.i("zxw", "unCollect111")
+        _collectData.emit(ApiResult.Loading())
+        try {
+            if (hasInternetConnection()) {
+                val result = collectArticleRepo.unCollect(article.id)
+                Log.i("zxw", "unCollect222")
+
+                _collectData.emit( handleCollectResponse(article, result))
+            } else {
+                _collectData.emit( ApiResult.Error(null, "no network"))
+            }
+        } catch (e: Exception) {
+            _collectData.emit( ApiResult.Error(null, e.message.toString()))
+        }
+    }
+
+
+    private fun handleCollectResponse(article: Article, result: Response<WanResponse<String>>): ApiResult<WanResponse<Article>> {
+        if (result.isSuccessful) {
+            result.body()?.let { response ->
+                if (response.errorCode == 0) {
+                    Log.i("zxw", "handleCollectResponse = ${response.errorCode}")
+                    return (ApiResult.Success(WanResponse(article, 0, "")))
+                } else {
+                    return (ApiResult.Error(null, response.errorMsg))
+                }
+            }
+        }
+        return ApiResult.Error(null, result.message())
+    }
+
 }
