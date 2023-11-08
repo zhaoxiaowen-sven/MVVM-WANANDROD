@@ -63,72 +63,80 @@ class HomeFragment : AbsPaginatedFragment(R.layout.fragment_wan_home) {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
 //                Log.i(TAG, "repeat ")
                 launch {
-                    viewModel.homePageData.collect {
-                        when (it) {
-                            is ApiResult.Success -> {
-                                hideProgressBar()
-                                it.result?.let { response ->
-                                    rvAdapter.submitList(response.data0.articles.toList())
-                                    isLastPage = response.data0.curPage == response.data0.pageCount
-                                }
-                            }
-
-                            is ApiResult.Error -> {
-                                hideProgressBar()
-                                it.message?.let { message ->
-                                    Log.e(TAG, "An error occured = $message")
-                                    Toast.makeText(
-                                        activity,
-                                        "An error occured  = $message",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                }
-                            }
-
-                            is ApiResult.Loading -> {
-                                showProgressBar()
-                            }
-                        }
-                    }
+                    observePageData()
                 }
                 launch {
-                    viewModel.collectData.collect {
-                        when (it) {
-                            is ApiResult.Success -> {
-                                if (it.message != ApiResult.INIT) {
-                                    hideProgressBar()
-                                    Toast.makeText(
-                                        activity,
-                                        "操作成功！",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                    observeCollectData()
+                }
+            }
+        }
+    }
 
-                                    it.result?.run {
-                                        data0.collect = !data0.collect
-                                        rvAdapter.notifyItemChanged(data0.listPos)
-                                    }
-                                } else {
-                                    Log.d("zxw", "init")
-                                }
+    private suspend fun observeCollectData() {
+        viewModel.collectData.collect {
+            when (it) {
+                is ApiResult.Success -> {
+                    if (it.message != ApiResult.INIT) {
+                        hideProgressBar()
+                        Toast.makeText(
+                            activity,
+                            "操作成功！",
+                            Toast.LENGTH_SHORT
+                        ).show()
 
-                            }
-
-                            is ApiResult.Error -> {
-                                hideProgressBar()
-                                it.message?.let { message ->
-                                    Toast.makeText(
-                                        activity,
-                                        " $message",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                }
-                            }
-
-                            is ApiResult.Loading -> {
-                                showProgressBar()
-                            }
+                        it.result?.run {
+                            data0.collect = !data0.collect
+                            rvAdapter.notifyItemChanged(data0.listPos)
                         }
+                    } else {
+                        Log.d("zxw", "init")
                     }
+
+                }
+
+                is ApiResult.Error -> {
+                    hideProgressBar()
+                    it.message?.let { message ->
+                        Toast.makeText(
+                            activity,
+                            " $message",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+
+                is ApiResult.Loading -> {
+                    showProgressBar()
+                }
+            }
+        }
+    }
+
+    private suspend fun observePageData() {
+        viewModel.homePageData.collect {
+            when (it) {
+                is ApiResult.Success -> {
+                    hideProgressBar()
+                    it.result?.let { response ->
+                        rvAdapter.submitList(response.data0.articles.toList())
+                        isLastPage = response.data0.curPage == response.data0.pageCount
+                    }
+                }
+
+                is ApiResult.Error -> {
+                    hideProgressBar()
+                    it.message?.let { message ->
+                        Log.e(TAG, "An error occured = $message")
+                        Toast.makeText(
+                            activity,
+                            "An error occured  = $message",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+
+                is ApiResult.Loading -> {
+                    showProgressBar()
                 }
             }
         }
