@@ -4,6 +4,7 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.converter.moshi.MoshiConverterFactory
 
 /**
  * @Author : zhaoxiaowen
@@ -33,6 +34,7 @@ object WanApiFactory {
         .baseUrl(WAN_URL)
         .client(okHttpClient)
         .addConverterFactory(GsonConverterFactory.create())
+//        .addConverterFactory(MoshiConverterFactory.create())
         .build()
 
     fun <T> create(api: Class<T>): T {
