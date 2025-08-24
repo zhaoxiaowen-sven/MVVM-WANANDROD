@@ -15,8 +15,8 @@ import kotlinx.android.synthetic.main.fragment_wan_project.viewPager
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/2
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 @AndroidEntryPoint

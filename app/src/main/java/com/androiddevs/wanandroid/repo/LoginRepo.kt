@@ -7,8 +7,8 @@ import com.androiddevs.wanandroid.util.KV
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/7
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 class LoginRepo(private val api: LoginApi) {

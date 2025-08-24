@@ -8,8 +8,8 @@ import retrofit2.Response
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/10/27
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 class HomeRepo constructor(private val api: HomeApi) {

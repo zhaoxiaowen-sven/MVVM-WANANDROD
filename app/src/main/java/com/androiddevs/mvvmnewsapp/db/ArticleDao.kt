@@ -11,8 +11,8 @@ import androidx.room.Query
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/10/25
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 @Dao

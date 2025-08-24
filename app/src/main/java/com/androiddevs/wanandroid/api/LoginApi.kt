@@ -10,8 +10,8 @@ import retrofit2.http.POST
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/7
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 interface LoginApi {

@@ -5,8 +5,8 @@ import com.squareup.moshi.Json
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/9
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 data class User(

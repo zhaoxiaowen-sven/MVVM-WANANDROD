@@ -5,8 +5,8 @@ import retrofit2.http.GET
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/9
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 interface ApiService {

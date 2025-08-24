@@ -12,8 +12,8 @@ import androidx.recyclerview.widget.RecyclerView
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/1
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 abstract class AbsPaginatedFragment(contentLayoutId: Int) : Fragment(contentLayoutId) {

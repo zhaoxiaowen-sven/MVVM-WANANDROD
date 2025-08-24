@@ -19,8 +19,8 @@ import kotlinx.android.synthetic.main.fragment_saved_news.rvSavedNews
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/10/25
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 class SavedNewsFragment : Fragment(R.layout.fragment_saved_news) {

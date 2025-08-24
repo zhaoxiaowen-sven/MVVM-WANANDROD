@@ -5,8 +5,8 @@ import com.androiddevs.wanandroid.models.article.Article
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/2
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 data class NetNavi(

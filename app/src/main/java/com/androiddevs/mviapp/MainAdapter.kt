@@ -13,8 +13,8 @@ import kotlinx.android.synthetic.main.item_mvi.view.textViewUserName
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/9
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 class MainAdapter(

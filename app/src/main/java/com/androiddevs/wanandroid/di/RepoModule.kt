@@ -21,8 +21,8 @@ import dagger.hilt.android.scopes.ViewModelScoped
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/3
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 @Module

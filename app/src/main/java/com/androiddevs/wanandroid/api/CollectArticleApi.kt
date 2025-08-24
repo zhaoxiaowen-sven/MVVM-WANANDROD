@@ -8,8 +8,8 @@ import retrofit2.http.Path
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/8
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 interface CollectArticleApi {

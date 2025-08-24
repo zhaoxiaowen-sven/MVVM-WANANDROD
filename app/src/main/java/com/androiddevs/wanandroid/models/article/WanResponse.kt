@@ -5,8 +5,8 @@ import com.google.gson.annotations.SerializedName
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/10/27
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 data class WanResponse<out T>(

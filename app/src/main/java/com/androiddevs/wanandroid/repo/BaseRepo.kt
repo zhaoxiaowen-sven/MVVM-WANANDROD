@@ -5,8 +5,8 @@ import com.androiddevs.wanandroid.api.ApiResult
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/6
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 class BaseRepo {

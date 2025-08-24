@@ -8,8 +8,8 @@ import retrofit2.http.Query
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/1
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 class ProjectRepo(private val api: ProjectApi) {

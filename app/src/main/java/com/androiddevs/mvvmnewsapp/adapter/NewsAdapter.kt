@@ -18,8 +18,8 @@ import kotlinx.android.synthetic.main.item_article_preview.view.tvTitle
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/10/26
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 class NewsAdapter : RecyclerView.Adapter<NewsAdapter.ArticleViewHolder>() {

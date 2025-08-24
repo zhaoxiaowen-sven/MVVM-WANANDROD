@@ -6,8 +6,8 @@ import javax.inject.Inject
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/10/27
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 class NaviRepo @Inject constructor(private val api: NaviApi) {

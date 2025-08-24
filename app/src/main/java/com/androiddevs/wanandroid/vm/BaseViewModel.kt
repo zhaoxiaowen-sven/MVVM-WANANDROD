@@ -13,8 +13,8 @@ import retrofit2.Response
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/1
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 open class BaseViewModel(app: Application) : AndroidViewModel(app) {

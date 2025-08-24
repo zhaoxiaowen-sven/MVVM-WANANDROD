@@ -6,8 +6,8 @@ import com.androiddevs.mvvmnewsapp.R
 /**
  * @Author : zhaoxiaowen
  * @Date : 2023/11/2
- * @Email : zhaoxiaowen@vivo.com
- * @Company : www.vivo.com
+ * @Email : 
+ * @Company : 
  * @Description :
  */
 class NavigationChildFragment : Fragment(R.layout.fragment_wan_navigation) {
